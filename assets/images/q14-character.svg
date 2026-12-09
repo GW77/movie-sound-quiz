@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900">
+  <!-- Bicycle Wheels -->
+  <g fill="none" stroke="#222630" stroke-width="16">
+    <circle cx="235" cy="650" r="115"/>
+    <circle cx="665" cy="650" r="115"/>
+  </g>
+  <g fill="none" stroke="#8e99ad" stroke-width="4" opacity="0.8">
+    <circle cx="235" cy="650" r="98"/>
+    <circle cx="665" cy="650" r="98"/>
+  </g>
+  <!-- BMX Frame -->
+  <g stroke="#c9362b" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <polyline points="235,650 435,650 595,435 375,465 235,650"/>
+    <line x1="595" y1="435" x2="665" y2="650"/>
+    <line x1="565" y1="365" x2="625" y2="435"/>
+  </g>
+  <!-- Front Basket with Blanket-Wrapped Little Alien -->
+  <polygon points="625,385 765,385 745,495 635,495" fill="#d9cbb0" stroke="#786b54" stroke-width="6"/>
+  <path d="M645 385 Q695 270 745 385 Z" fill="#f0ece1" stroke="#b8b09c" stroke-width="4"/>
+  <ellipse cx="705" cy="342" rx="26" ry="20" fill="#8f7254"/>
+  <circle cx="718" cy="338" r="6" fill="#2c6eb8"/>
+  <!-- Boy in Red Hoodie riding BMX -->
+  <path d="M355 470 L455 585 L425 650 L345 555 Z" fill="#2b4570"/>
+  <path d="M335 310 Q425 280 505 345 L475 495 L325 480 Z" fill="#c92424"/>
+  <path d="M475 355 L585 385 L575 420 L455 410 Z" fill="#c92424"/>
+  <circle cx="425" cy="245" r="56" fill="#f0c4a0"/>
+  <path d="M368 245 Q372 178 438 182 Q488 188 475 235 Q430 212 368 245 Z" fill="#4a3120"/>
+</svg>

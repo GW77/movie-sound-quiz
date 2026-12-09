@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900">
+  <defs>
+    <linearGradient id="cloak" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2b303a"/><stop offset="50%" stop-color="#12141a"/><stop offset="100%" stop-color="#050608"/>
+    </linearGradient>
+    <linearGradient id="blade" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff2a2a"/><stop offset="50%" stop-color="#ff5e5e"/><stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <filter id="redGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <!-- Flowing dark cape -->
+  <path d="M295 275 L155 860 L735 860 L590 275 Z" fill="url(#cloak)"/>
+  <!-- Armored torso -->
+  <path d="M325 290 L555 290 L585 855 L295 855 Z" fill="#181b22" stroke="#2d3340" stroke-width="4"/>
+  <!-- Chest control panel -->
+  <rect x="388" y="395" width="104" height="86" rx="8" fill="#101218" stroke="#475061" stroke-width="3"/>
+  <rect x="404" y="412" width="22" height="14" rx="2" fill="#e53935"/>
+  <rect x="434" y="412" width="22" height="14" rx="2" fill="#42a5f5"/>
+  <rect x="464" y="412" width="14" height="14" rx="2" fill="#66bb6a"/>
+  <rect x="404" y="440" width="74" height="24" rx="3" fill="#2c3340"/>
+  <!-- Iconic flared dark samurai-style space helmet -->
+  <path d="M350 245 Q355 120 440 112 Q525 120 530 245 L565 288 Q440 315 315 288 Z" fill="#161920" stroke="#3c4454" stroke-width="4"/>
+  <!-- Glossy visor & triangular breathing grille -->
+  <ellipse cx="412" cy="215" rx="24" ry="13" fill="#060709" stroke="#4f586b" stroke-width="2"/>
+  <ellipse cx="468" cy="215" rx="24" ry="13" fill="#060709" stroke="#4f586b" stroke-width="2"/>
+  <polygon points="440,234 468,282 412,282" fill="#232833" stroke="#5b6578" stroke-width="3"/>
+  <!-- Arm holding crimson laser sword -->
+  <path d="M540 360 L645 480 L605 520 L515 430 Z" fill="#1a1d26"/>
+  <rect x="615" y="470" width="26" height="85" rx="5" transform="rotate(35 628 512)" fill="#788296" stroke="#222" stroke-width="3"/>
+  <!-- Glowing Crimson Laser Blade -->
+  <g filter="url(#redGlow)">
+    <line x1="652" y1="478" x2="835" y2="165" stroke="#ff1e2d" stroke-width="22" stroke-linecap="round" opacity="0.8"/>
+    <line x1="652" y1="478" x2="835" y2="165" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/>
+  </g>
+</svg>

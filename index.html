@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>經典電影：聽聲辨影｜尾牙互動遊戲</title>
+  <link rel="stylesheet" href="css/theme.css" />
+</head>
+<body class="launcher-body">
+  <div class="filmstrip-bar"></div>
+
+  <main class="launcher-main">
+    <div class="ceremony-emblem">ANNUAL GALA CINEMA AWARDS · 尾牙經典電影之夜</div>
+    <h1 class="launcher-title gold-text">經典電影：聽聲辨影</h1>
+    <p class="launcher-sub">
+      15 部全球經典名片 × 三階段電影感逐步揭露（純聲音黑幕 → 場景剪影 → 半身聚光燈 → 頒獎典禮揭曉）。
+      支援雙螢幕主控／投影同步與 100% 離線執行。
+    </p>
+
+    <section class="launcher-cards">
+      <div class="mode-card">
+        <div class="badge badge-medium" style="align-self:flex-start;">推薦｜雙螢幕標準模式</div>
+        <h2>一鍵開啟雙視窗</h2>
+        <p>
+          同時開啟「主持人操作控台」與「觀眾投影畫面」。請將投影畫面拖曳至延伸大螢幕並按全螢幕，主持人端即可私密查看答案並即時同步控制。
+        </p>
+        <button id="btnLaunchDual" class="btn btn-gold">啟動主持人 + 觀眾雙視窗</button>
+      </div>
+
+      <div class="mode-card">
+        <div class="badge badge-easy" style="align-self:flex-start;">主持人專用</div>
+        <h2>主持人操作控台</h2>
+        <p>
+          包含 15 題選單、完整答案與趣味介紹、三階段揭露控制、自訂 MP3/WAV 音檔上傳，以及即時觀眾畫面縮圖預覽。
+        </p>
+        <a href="host.html" class="btn">開啟主持人控台</a>
+      </div>
+
+      <div class="mode-card">
+        <div class="badge badge-hard" style="align-self:flex-start;">16:9 投影專用</div>
+        <h2>觀眾投影畫面</h2>
+        <p>
+          純淨頒獎典禮大螢幕畫面，絕不提前顯示答案。亦可按鍵盤 <kbd>C</kbd> 叫出隱藏控制列進行單螢幕操作。
+        </p>
+        <a href="audience.html" target="_blank" class="btn">開啟觀眾投影畫面</a>
+      </div>
+    </section>
+
+    <div class="launcher-tip">
+      <strong>尾牙現場啟動提示：</strong>
+      在 Mac 上請直接雙擊專案資料夾內的 <code>start.command</code> 啟動本機伺服器，即可 100% 穩定支援雙視窗即時同步且無需網路連線。
+      若需使用自備電影原聲帶片段，將音檔命名為 <code>question-01.mp3</code> ～ <code>question-15.mp3</code> 放入 <code>assets/audio/</code>，或於主持人控台直接上傳即可。
+    </div>
+  </main>
+
+  <div class="filmstrip-bar"></div>
+
+  <script>
+    document.getElementById("btnLaunchDual").addEventListener("click", () => {
+      window.open("audience.html", "MovieQuizAudience", "width=1280,height=720");
+      window.location.href = "host.html";
+    });
+  </script>
+</body>
+</html>

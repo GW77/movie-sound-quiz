@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#05060f"/><stop offset="52%" stop-color="#151029"/><stop offset="100%" stop-color="#090910"/>
+    </linearGradient>
+    <radialGradient id="orangeGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff8c2b" stop-opacity="0.85"/><stop offset="100%" stop-color="#ff5500" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cyanGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.65"/><stop offset="100%" stop-color="#0088ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#14141f"/><stop offset="100%" stop-color="#07070c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#night)"/>
+  <!-- City skyline -->
+  <rect x="0" y="288" width="54" height="172" fill="#0a0c18"/><rect x="60" y="171" width="54" height="289" fill="#0a0c18"/><rect x="120" y="239" width="54" height="221" fill="#0a0c18"/><rect x="180" y="174" width="54" height="286" fill="#0a0c18"/><rect x="240" y="132" width="54" height="328" fill="#0a0c18"/><rect x="300" y="286" width="54" height="174" fill="#0a0c18"/><rect x="360" y="280" width="54" height="180" fill="#0a0c18"/><rect x="420" y="338" width="54" height="122" fill="#0a0c18"/><rect x="480" y="145" width="54" height="315" fill="#0a0c18"/><rect x="540" y="181" width="54" height="279" fill="#0a0c18"/><rect x="600" y="266" width="54" height="194" fill="#0a0c18"/><rect x="660" y="244" width="54" height="216" fill="#0a0c18"/><rect x="720" y="168" width="54" height="292" fill="#0a0c18"/><rect x="780" y="236" width="54" height="224" fill="#0a0c18"/><rect x="840" y="209" width="54" height="251" fill="#0a0c18"/><rect x="900" y="216" width="54" height="244" fill="#0a0c18"/><rect x="960" y="280" width="54" height="180" fill="#0a0c18"/><rect x="1020" y="222" width="54" height="238" fill="#0a0c18"/><rect x="1080" y="182" width="54" height="278" fill="#0a0c18"/><rect x="1140" y="232" width="54" height="228" fill="#0a0c18"/><rect x="1200" y="135" width="54" height="325" fill="#0a0c18"/><rect x="1260" y="154" width="54" height="306" fill="#0a0c18"/><rect x="1320" y="198" width="54" height="262" fill="#0a0c18"/><rect x="1380" y="324" width="54" height="136" fill="#0a0c18"/><rect x="1440" y="169" width="54" height="291" fill="#0a0c18"/><rect x="1500" y="184" width="54" height="276" fill="#0a0c18"/><rect x="1560" y="152" width="54" height="308" fill="#0a0c18"/><rect x="1620" y="241" width="54" height="219" fill="#0a0c18"/>
+  <!-- Neon horizon haze -->
+  <ellipse cx="800" cy="470" rx="750" ry="110" fill="#ff5e24" opacity="0.22"/>
+  <ellipse cx="320" cy="450" rx="280" ry="90" fill="url(#cyanGlow)"/>
+  <ellipse cx="1280" cy="450" rx="280" ry="90" fill="url(#orangeGlow)" opacity="0.5"/>
+  <!-- Wet Asphalt Highway -->
+  <polygon points="0,900 660,470 940,470 1600,900" fill="url(#road)"/>
+  <!-- Center double yellow racing stripes & start line -->
+  <polygon points="793,470 807,470 830,900 770,900" fill="#ffae2b" opacity="0.65"/>
+  <polygon points="798,470 802,470 806,900 794,900" fill="#0d0d16"/>
+  <line x1="250" y1="760" x2="1350" y2="760" stroke="#ffffff" stroke-width="10" stroke-dasharray="36 24" opacity="0.45"/>
+  <!-- Streetlights perspective -->
+  <g stroke="#2a2d40" stroke-width="6">
+    <line x1="200" y1="740" x2="200" y2="210"/><line x1="200" y1="210" x2="290" y2="230"/>
+    <line x1="450" y1="600" x2="450" y2="300"/><line x1="450" y1="300" x2="515" y2="315"/>
+    <line x1="1400" y1="740" x2="1400" y2="210"/><line x1="1400" y1="210" x2="1310" y2="230"/>
+    <line x1="1150" y1="600" x2="1150" y2="300"/><line x1="1150" y1="300" x2="1085" y2="315"/>
+  </g>
+  <circle cx="290" cy="230" r="95" fill="url(#orangeGlow)"/>
+  <circle cx="515" cy="315" r="65" fill="url(#orangeGlow)"/>
+  <circle cx="1310" cy="230" r="95" fill="url(#orangeGlow)"/>
+  <circle cx="1085" cy="315" r="65" fill="url(#orangeGlow)"/>
+  <!-- Wet reflections on asphalt -->
+  <ellipse cx="420" cy="830" rx="160" ry="26" fill="#00d8ff" opacity="0.22"/>
+  <ellipse cx="1180" cy="830" rx="160" ry="26" fill="#ff7324" opacity="0.26"/>
+</svg>

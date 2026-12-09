@@ -1,0 +1,506 @@
+/* ==========================================================================
+   觀眾投影畫面專用樣式（16:9 大螢幕／1920x1080 投影最佳化）
+   嚴格遵守：Stage 1 全黑無劇透 | Stage 2 場景+純黑剪影 | Stage 3 半身揭露 | Stage 4 典禮揭曉
+   ========================================================================== */
+body.audience-page {
+  overflow: hidden;
+  background: #000000;
+  user-select: none;
+}
+
+.stage-root {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: #000000;
+  overflow: hidden;
+}
+
+/* ---------- 電影幕布與聚光燈層 ---------- */
+.spotlight-beam {
+  position: absolute;
+  top: -20%;
+  width: 55vw;
+  height: 140vh;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+  z-index: 6;
+}
+.spotlight-left {
+  left: -10%;
+  background: radial-gradient(ellipse at 25% 0%, rgba(247, 223, 160, 0.22) 0%, rgba(216, 175, 86, 0.06) 45%, transparent 72%);
+  transform-origin: top left;
+  animation: sweepLeft 9s ease-in-out infinite alternate;
+}
+.spotlight-right {
+  right: -10%;
+  background: radial-gradient(ellipse at 75% 0%, rgba(247, 223, 160, 0.22) 0%, rgba(216, 175, 86, 0.06) 45%, transparent 72%);
+  transform-origin: top right;
+  animation: sweepRight 10s ease-in-out infinite alternate;
+}
+
+@keyframes sweepLeft {
+  0% { transform: rotate(-8deg); }
+  100% { transform: rotate(10deg); }
+}
+@keyframes sweepRight {
+  0% { transform: rotate(8deg); }
+  100% { transform: rotate(-10deg); }
+}
+
+.stage-root.mode-title .spotlight-beam,
+.stage-root.stage-4 .spotlight-beam {
+  opacity: 1;
+}
+
+/* ---------- 歡迎主視覺畫面（尚未按「開始遊戲」） ---------- */
+.title-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(216, 175, 86, 0.14) 0%, rgba(143, 22, 32, 0.12) 48%, #040406 80%);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.title-screen.hidden {
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
+}
+
+.title-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px;
+}
+
+.gala-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 26px;
+  border: 1px solid rgba(216, 175, 86, 0.5);
+  border-radius: 999px;
+  font-size: clamp(13px, 1.1vw, 18px);
+  letter-spacing: 0.36em;
+  color: var(--gold-bright);
+  background: rgba(143, 22, 32, 0.32);
+  margin-bottom: 28px;
+}
+
+.gala-main-title {
+  font-family: var(--font-serif);
+  font-size: clamp(48px, 6.8vw, 112px);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  line-height: 1.22;
+  text-shadow: 0 10px 40px rgba(0, 0, 0, 0.85);
+}
+
+.gala-divider {
+  width: min(420px, 50vw);
+  height: 2px;
+  margin: 28px auto;
+  background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+}
+
+.gala-subtitle {
+  font-size: clamp(16px, 1.5vw, 26px);
+  letter-spacing: 0.32em;
+  color: #d7ccb5;
+}
+
+.gala-red-carpet {
+  height: 12px;
+  background: linear-gradient(90deg, #3c070b, #9e1823 25%, #c72432 50%, #9e1823 75%, #3c070b);
+  border-top: 1px solid rgba(247, 223, 160, 0.45);
+}
+
+/* ---------- 角落低調題號（Stage 1 唯一可見文字） ---------- */
+.corner-qnum {
+  position: absolute;
+  top: 28px;
+  left: 36px;
+  z-index: 15;
+  font-family: var(--font-serif);
+  font-size: clamp(18px, 1.6vw, 28px);
+  letter-spacing: 0.18em;
+  color: rgba(216, 175, 86, 0.58);
+  padding: 6px 16px;
+  border-left: 2px solid rgba(216, 175, 86, 0.42);
+  transition: color 0.5s ease, opacity 0.5s ease;
+}
+
+.stage-root.stage-2 .corner-qnum,
+.stage-root.stage-3 .corner-qnum,
+.stage-root.stage-4 .corner-qnum {
+  color: rgba(247, 223, 160, 0.9);
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(6px);
+  border-radius: 0 8px 8px 0;
+}
+
+/* 階段極簡指示標籤（Stage 1 完全隱藏，避免提供多餘資訊） */
+.stage-pill {
+  position: absolute;
+  top: 30px;
+  right: 36px;
+  z-index: 15;
+  padding: 6px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 175, 86, 0.45);
+  background: rgba(8, 8, 12, 0.65);
+  backdrop-filter: blur(8px);
+  color: var(--gold-bright);
+  font-size: clamp(13px, 1vw, 17px);
+  letter-spacing: 0.2em;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: all 0.5s ease;
+}
+
+.stage-root.stage-2 .stage-pill,
+.stage-root.stage-3 .stage-pill,
+.stage-root.stage-4 .stage-pill {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Stage 1：純聲音黑幕視覺（極簡聲波指示） ---------- */
+.blackout-audio-hud {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.stage-root.stage-1:not(.mode-title) .blackout-audio-hud {
+  opacity: 1;
+}
+
+.audio-rings {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.audio-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(216, 175, 86, 0.22);
+  opacity: 0.25;
+  transition: opacity 0.4s ease;
+}
+
+.audio-rings.playing .audio-ring:nth-child(1) {
+  animation: pulseRing 2.4s ease-out infinite;
+}
+.audio-rings.playing .audio-ring:nth-child(2) {
+  animation: pulseRing 2.4s ease-out 0.8s infinite;
+}
+.audio-rings.playing .audio-ring:nth-child(3) {
+  animation: pulseRing 2.4s ease-out 1.6s infinite;
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.75); opacity: 0.75; border-color: rgba(247, 223, 160, 0.65); }
+  100% { transform: scale(1.75); opacity: 0; border-color: rgba(216, 175, 86, 0); }
+}
+
+.eq-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 7px;
+  height: 46px;
+}
+
+.eq-bars span {
+  width: 5px;
+  height: 10px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #fae29f, #9c7426);
+  opacity: 0.32;
+  transition: height 0.2s ease, opacity 0.3s ease;
+}
+
+.audio-rings.playing .eq-bars span {
+  opacity: 0.92;
+  animation: eqBounce 1.1s ease-in-out infinite alternate;
+}
+
+.audio-rings.playing .eq-bars span:nth-child(1) { animation-delay: 0.0s; }
+.audio-rings.playing .eq-bars span:nth-child(2) { animation-delay: 0.18s; }
+.audio-rings.playing .eq-bars span:nth-child(3) { animation-delay: 0.35s; }
+.audio-rings.playing .eq-bars span:nth-child(4) { animation-delay: 0.12s; }
+.audio-rings.playing .eq-bars span:nth-child(5) { animation-delay: 0.44s; }
+.audio-rings.playing .eq-bars span:nth-child(6) { animation-delay: 0.25s; }
+.audio-rings.playing .eq-bars span:nth-child(7) { animation-delay: 0.08s; }
+
+@keyframes eqBounce {
+  0% { height: 10px; }
+  100% { height: 46px; }
+}
+
+/* ---------- 場景背景層（Stage 2/3/4 顯示） ---------- */
+.scene-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+
+.stage-root.stage-2 .scene-layer,
+.stage-root.stage-3 .scene-layer,
+.stage-root.stage-4 .scene-layer {
+  opacity: 1;
+}
+
+.scene-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.06);
+  transition: transform 8s ease-out, filter 0.9s ease;
+  filter: brightness(0.88) contrast(1.06);
+}
+
+.stage-root.stage-2 .scene-img,
+.stage-root.stage-3 .scene-img {
+  transform: scale(1.0);
+}
+
+.stage-root.stage-4 .scene-img {
+  transform: scale(1.04);
+  filter: brightness(0.55) contrast(1.08) blur(2px);
+}
+
+.scene-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 48%, transparent 32%, rgba(0, 0, 0, 0.72) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, transparent 22%, transparent 72%, rgba(0, 0, 0, 0.85) 100%);
+  pointer-events: none;
+}
+
+/* ---------- 人物剪影層 & 半身局部揭露層 ---------- */
+.character-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 3vh;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(24px) scale(0.96);
+  transition: opacity 1s ease 0.2s, transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+}
+
+.stage-root.stage-2 .character-stage,
+.stage-root.stage-3 .character-stage,
+.stage-root.stage-4 .character-stage {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.stage-root.stage-4 .character-stage {
+  transform: translateY(-4vh) scale(0.92);
+  opacity: 0.95;
+}
+
+.character-frame {
+  position: relative;
+  height: 76vh;
+  width: min(76vh, 72vw);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.char-img {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  max-height: 100%;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* 底層：永遠是純黑剪影（Stage 2 完整純黑剪影，Stage 3 未揭露的另一半維持純黑剪影） */
+.char-silhouette {
+  filter: brightness(0) contrast(200%) drop-shadow(0 16px 38px rgba(0, 0, 0, 0.92));
+  opacity: 0.98;
+  transition: opacity 0.8s ease;
+}
+
+.stage-root.stage-4 .char-silhouette {
+  opacity: 0;
+}
+
+/* 頂層：原色人物，Stage 2 完全隱藏；Stage 3 透過遮罩僅揭露半身／局部；Stage 4 全身金色背光揭露 */
+.char-reveal {
+  opacity: 0;
+  filter: contrast(1.08) saturate(1.06) drop-shadow(0 0 28px rgba(247, 223, 160, 0.28));
+  transition: opacity 1.1s ease, -webkit-mask-image 0.9s ease, mask-image 0.9s ease, clip-path 1s ease;
+}
+
+.stage-root.stage-3 .char-reveal {
+  opacity: 1;
+}
+
+/* Stage 3 五種電影級半身／局部揭露遮罩（另一半嚴格維持純黑剪影） */
+.stage-root.stage-3 .character-frame[data-mask="right-half"] .char-reveal {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 48%, rgba(0,0,0,0.95) 56%, #000 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, transparent 48%, rgba(0,0,0,0.95) 56%, #000 100%);
+}
+.stage-root.stage-3 .character-frame[data-mask="left-half"] .char-reveal {
+  -webkit-mask-image: linear-gradient(270deg, transparent 0%, transparent 48%, rgba(0,0,0,0.95) 56%, #000 100%);
+  mask-image: linear-gradient(270deg, transparent 0%, transparent 48%, rgba(0,0,0,0.95) 56%, #000 100%);
+}
+.stage-root.stage-3 .character-frame[data-mask="lower-half"] .char-reveal {
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, transparent 44%, rgba(0,0,0,0.95) 54%, #000 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, transparent 44%, rgba(0,0,0,0.95) 54%, #000 100%);
+}
+.stage-root.stage-3 .character-frame[data-mask="diagonal-spot"] .char-reveal {
+  -webkit-mask-image: linear-gradient(125deg, transparent 0%, transparent 47%, rgba(0,0,0,0.95) 55%, #000 100%);
+  mask-image: linear-gradient(125deg, transparent 0%, transparent 47%, rgba(0,0,0,0.95) 55%, #000 100%);
+}
+.stage-root.stage-3 .character-frame[data-mask="upper-spot"] .char-reveal {
+  -webkit-mask-image: radial-gradient(circle at 52% 32%, #000 0%, #000 28%, transparent 48%);
+  mask-image: radial-gradient(circle at 52% 32%, #000 0%, #000 28%, transparent 48%);
+}
+
+/* Stage 4 完整解除遮罩並點亮頒獎聚光燈 */
+.stage-root.stage-4 .char-reveal {
+  opacity: 1;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  filter: contrast(1.08) saturate(1.12) drop-shadow(0 0 42px rgba(247, 223, 160, 0.55));
+}
+
+/* ---------- Stage 4：金馬頒獎典禮揭曉大字 ---------- */
+.answer-banner {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 16;
+  padding: 54px 48px 46px;
+  text-align: center;
+  background: linear-gradient(180deg, transparent 0%, rgba(4, 4, 6, 0.84) 32%, rgba(4, 4, 6, 0.96) 100%);
+  opacity: 0;
+  transform: translateY(40px);
+  pointer-events: none;
+  transition: opacity 0.8s ease, transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.stage-root.stage-4 .answer-banner {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.answer-eyebrow {
+  font-size: clamp(13px, 1.1vw, 18px);
+  letter-spacing: 0.42em;
+  color: var(--gold-main);
+  margin-bottom: 10px;
+}
+
+.answer-title {
+  font-family: var(--font-serif);
+  font-size: clamp(44px, 6vw, 96px);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.15;
+  filter: drop-shadow(0 8px 28px rgba(0, 0, 0, 0.9));
+}
+
+.answer-meta {
+  margin-top: 12px;
+  font-size: clamp(15px, 1.3vw, 22px);
+  letter-spacing: 0.2em;
+  color: #dfd4bd;
+}
+
+/* 粒子／金粉 Canvas */
+#goldCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 14;
+  pointer-events: none;
+}
+
+/* ---------- 單螢幕緊急浮動控列（預設隱藏，按 C 鍵或點右下角微弱圖示切換） ---------- */
+.standalone-dock {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%) translateY(120%);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: rgba(12, 13, 18, 0.92);
+  border: 1px solid var(--border-gold);
+  backdrop-filter: blur(12px);
+  transition: transform 0.3s ease;
+}
+
+.standalone-dock.open {
+  transform: translateX(-50%) translateY(0);
+}
+
+.standalone-dock .btn {
+  padding: 7px 12px;
+  font-size: 13px;
+}
+
+.fullscreen-corner-btn {
+  position: fixed;
+  bottom: 14px;
+  right: 16px;
+  z-index: 35;
+  padding: 6px 12px;
+  font-size: 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(216, 175, 86, 0.25);
+  background: rgba(10, 10, 14, 0.55);
+  color: rgba(247, 223, 160, 0.7);
+  cursor: pointer;
+  opacity: 0.25;
+  transition: opacity 0.25s ease;
+}
+
+.fullscreen-corner-btn:hover {
+  opacity: 1;
+}

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>觀眾投影畫面｜經典電影：聽聲辨影</title>
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/audience.css" />
+</head>
+<body class="audience-page">
+  <div id="stageRoot" class="stage-root mode-title stage-1">
+    <!-- 動態聚光燈 -->
+    <div class="spotlight-beam spotlight-left"></div>
+    <div class="spotlight-beam spotlight-right"></div>
+
+    <!-- 金粉粒子 Canvas（Stage 4 慶祝效果） -->
+    <canvas id="goldCanvas"></canvas>
+
+    <!-- 歡迎開場主視覺（尚未按「開始遊戲」） -->
+    <section id="titleScreen" class="title-screen">
+      <div class="filmstrip-bar"></div>
+      <div class="title-center">
+        <div class="gala-badge">ANNUAL GALA SPECIAL EDITION</div>
+        <h1 class="gala-main-title gold-text">經典電影<br />聽聲辨影</h1>
+        <div class="gala-divider"></div>
+        <p class="gala-subtitle">聆聽聲音 · 窺見場景 · 揭曉傳奇</p>
+      </div>
+      <div>
+        <div class="gala-red-carpet"></div>
+        <div class="filmstrip-bar"></div>
+      </div>
+    </section>
+
+    <!-- 左上角低調題號（Stage 1 唯一文字，絕不顯示電影資訊） -->
+    <div id="cornerQnum" class="corner-qnum">第 01 題</div>
+
+    <!-- 右上角階段標籤（Stage 1 隱藏，Stage 2/3/4 顯示） -->
+    <div id="stagePill" class="stage-pill">第二階段｜場景剪影</div>
+
+    <!-- Stage 1：純聲音黑幕聲波指示（無任何電影資訊） -->
+    <div id="blackoutHud" class="blackout-audio-hud">
+      <div id="audioRings" class="audio-rings">
+        <div class="audio-ring"></div>
+        <div class="audio-ring"></div>
+        <div class="audio-ring"></div>
+        <div class="eq-bars" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stage 2/3/4：電影代表性場景背景 -->
+    <div class="scene-layer">
+      <img id="sceneImg" class="scene-img" src="" alt="" />
+      <div class="scene-vignette"></div>
+    </div>
+
+    <!-- Stage 2（純黑剪影）& Stage 3（半身聚光燈揭露）& Stage 4（完整揭曉）人物層 -->
+    <div class="character-stage">
+      <div id="characterFrame" class="character-frame" data-mask="right-half">
+        <img id="charSilhouette" class="char-img char-silhouette" src="" alt="" />
+        <img id="charReveal" class="char-img char-reveal" src="" alt="" />
+      </div>
+    </div>
+
+    <!-- Stage 4：金馬頒獎典禮揭曉大字 -->
+    <div id="answerBanner" class="answer-banner">
+      <div class="answer-eyebrow">THE ANSWER IS · 典藏揭曉</div>
+      <h2 id="answerTitle" class="answer-title gold-text"></h2>
+      <div id="answerMeta" class="answer-meta"></div>
+    </div>
+
+    <!-- 右下角極低調全螢幕切換按鈕 -->
+    <button id="btnFullscreen" class="fullscreen-corner-btn" title="切換全螢幕 (F)">全螢幕</button>
+
+    <!-- 單螢幕備援浮動控列（按 C 鍵開關，預覽 iframe 中不顯示） -->
+    <div id="standaloneDock" class="standalone-dock">
+      <button class="btn btn-gold" data-act="start">開始</button>
+      <button class="btn" data-act="play">播放聲音</button>
+      <button class="btn" data-act="replay">重播</button>
+      <button class="btn" data-act="s2">第二階段</button>
+      <button class="btn" data-act="s3">第三階段</button>
+      <button class="btn btn-crimson" data-act="s4">公布答案</button>
+      <button class="btn btn-ghost" data-act="prev">上一題</button>
+      <button class="btn btn-ghost" data-act="next">下一題</button>
+    </div>
+  </div>
+
+  <script src="js/questions.js"></script>
+  <script src="js/sync-bus.js"></script>
+  <script src="js/audio-engine.js"></script>
+  <script src="js/audience.js"></script>
+</body>
+</html>

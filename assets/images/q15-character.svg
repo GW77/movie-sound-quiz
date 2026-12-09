@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900">
+  <!-- Corduroy / Plaid Jacket Torso -->
+  <path d="M235 415 Q445 345 655 415 L705 865 L185 865 Z" fill="#6e231c" stroke="#3d120e" stroke-width="5"/>
+  <!-- Inner Plaid Flannel Shirt -->
+  <polygon points="375,380 515,380 485,610 405,610" fill="#2c4a3e"/>
+  <line x1="415" y1="380" x2="415" y2="610" stroke="#8a2c24" stroke-width="6"/>
+  <line x1="475" y1="380" x2="475" y2="610" stroke="#8a2c24" stroke-width="6"/>
+  <!-- Head & Wild Disheveled Hair -->
+  <ellipse cx="445" cy="248" rx="92" ry="108" fill="#ebd0ba"/>
+  <path d="M342 238 Q335 110 445 104 Q555 112 548 238 Q510 165 445 178 Q385 162 342 238 Z" fill="#2b1e16"/>
+  <!-- Intense Furrowed Eyebrows -->
+  <line x1="388" y1="226" x2="428" y2="238" stroke="#241812" stroke-width="9" stroke-linecap="round"/>
+  <line x1="502" y1="226" x2="462" y2="238" stroke="#241812" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="408" cy="248" r="7" fill="#141414"/>
+  <circle cx="482" cy="248" r="7" fill="#141414"/>
+  <!-- Weathered Wooden Fire Axe held diagonally across chest -->
+  <line x1="210" y1="680" x2="675" y2="415" stroke="#8c5b32" stroke-width="28" stroke-linecap="round"/>
+  <!-- Heavy Steel & Red Fire Axe Head -->
+  <path d="M625 365 L755 315 Q795 405 745 485 L655 445 Z" fill="#9ea8b8" stroke="#363c47" stroke-width="5"/>
+  <path d="M725 328 Q768 405 725 476" fill="none" stroke="#ffffff" stroke-width="7"/>
+  <polygon points="625,365 655,445 612,425 595,382" fill="#a8241c"/>
+  <!-- Gripping Hands -->
+  <circle cx="335" cy="610" r="38" fill="#e6c3a8" stroke="#8a654b" stroke-width="3"/>
+  <circle cx="525" cy="500" r="38" fill="#e6c3a8" stroke="#8a654b" stroke-width="3"/>
+</svg>

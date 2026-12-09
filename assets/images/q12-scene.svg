@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <linearGradient id="storm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#050917"/><stop offset="50%" stop-color="#101f3d"/><stop offset="100%" stop-color="#090e1a"/>
+    </linearGradient>
+    <radialGradient id="boltGlow" cx="50%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#9ee8ff" stop-opacity="0.85"/>
+      <stop offset="40%" stop-color="#2e8cff" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#storm)"/>
+  <rect width="1600" height="900" fill="url(#boltGlow)"/>
+  <!-- Dramatic Lightning Bolt hitting clock tower -->
+  <polyline points="920,0 855,95 895,115 800,245" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="920,0 855,95 895,115 800,245" fill="none" stroke="#63d8ff" stroke-width="22" opacity="0.45"/>
+  <polyline points="855,95 790,145 815,175" fill="none" stroke="#b8f0ff" stroke-width="4"/>
+  <!-- Classical Courthouse Building -->
+  <g fill="#121826" stroke="#283652" stroke-width="3">
+    <polygon points="480,690 480,380 800,245 1120,380 1120,690"/>
+    <polygon points="520,380 800,260 1080,380" fill="#182236"/>
+    <!-- Classical columns -->
+    <rect x="540" y="405" width="38" height="285" fill="#1a2438"/>
+    <rect x="650" y="405" width="38" height="285" fill="#1a2438"/>
+    <rect x="781" y="405" width="38" height="285" fill="#1a2438"/>
+    <rect x="912" y="405" width="38" height="285" fill="#1a2438"/>
+    <rect x="1022" y="405" width="38" height="285" fill="#1a2438"/>
+  </g>
+  <!-- Glowing Iconic Clock Face set to 10:04 -->
+  <circle cx="800" cy="340" r="56" fill="#fff3c4" stroke="#3c4c6b" stroke-width="8"/>
+  <circle cx="800" cy="340" r="46" fill="none" stroke="#8a7a52" stroke-width="2" stroke-dasharray="4 8"/>
+  <line x1="800" y1="340" x2="772" y2="322" stroke="#151822" stroke-width="6" stroke-linecap="round"/>
+  <line x1="800" y1="340" x2="818" y2="306" stroke="#151822" stroke-width="4" stroke-linecap="round"/>
+  <!-- High voltage cable running down from clock tower -->
+  <path d="M800 396 Q980 560 1280 650" fill="none" stroke="#7de3ff" stroke-width="3" opacity="0.85"/>
+  <!-- Wet Town Square Street & Fire Tire Tracks Hint -->
+  <polygon points="0,900 320,690 1280,690 1600,900" fill="#0b0f19"/>
+  <path d="M520 900 L690 730 M580 900 L730 730" stroke="#ff7a1a" stroke-width="6" opacity="0.55"/>
+  <ellipse cx="800" cy="790" rx="340" ry="38" fill="#5cc8ff" opacity="0.16"/>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900">
+  <defs>
+    <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2b84b"/><stop offset="100%" stop-color="#c47b27"/>
+    </linearGradient>
+    <linearGradient id="mane" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9e3514"/><stop offset="60%" stop-color="#5e1d0b"/><stop offset="100%" stop-color="#381006"/>
+    </linearGradient>
+  </defs>
+  <!-- Tail -->
+  <path d="M685 510 Q790 500 815 620 Q825 695 775 725" fill="none" stroke="#c9802a" stroke-width="20" stroke-linecap="round"/>
+  <ellipse cx="772" cy="730" rx="28" ry="18" fill="#5e1d0b"/>
+  <!-- Muscular Lion Body & Legs -->
+  <path d="M295 430 Q510 385 690 465 Q735 550 695 625 L710 815 L645 815 L620 640 Q510 650 420 625 L395 815 L325 815 L335 610 L265 815 L195 815 L255 545 Z" fill="url(#fur)"/>
+  <!-- Grand Flowing Mane -->
+  <path d="M185 260 Q245 140 370 155 Q495 170 505 315 Q520 465 405 565 Q305 630 225 565 Q165 470 185 260 Z" fill="url(#mane)"/>
+  <!-- Noble Lion Head in Side Profile -->
+  <path d="M135 280 Q155 215 245 215 Q325 225 320 315 Q295 375 215 370 L145 348 Q120 325 135 280 Z" fill="url(#fur)"/>
+  <circle cx="205" cy="272" r="10" fill="#261006"/>
+  <path d="M130 296 L152 292 L145 314 Z" fill="#3a170c"/>
+  <circle cx="275" cy="218" r="24" fill="#d99334" stroke="#6b230d" stroke-width="6"/>
+</svg>

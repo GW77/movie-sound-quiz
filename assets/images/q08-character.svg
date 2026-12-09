@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900">
+  <defs>
+    <radialGradient id="qi" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd970" stop-opacity="0.75"/><stop offset="100%" stop-color="#ffaa00" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Golden Buddha-Palm Qi Aura around forward hand -->
+  <circle cx="675" cy="410" r="125" fill="url(#qi)"/>
+  <!-- Loose Black Martial Arts Trousers in Horse/Bow Stance -->
+  <path d="M350 545 L535 545 L645 845 L525 845 L445 645 L345 845 L225 845 Z" fill="#17191f"/>
+  <!-- White Cloth Shoes -->
+  <ellipse cx="275" cy="852" rx="58" ry="18" fill="#eae6dc"/>
+  <ellipse cx="595" cy="852" rx="58" ry="18" fill="#eae6dc"/>
+  <!-- White Cotton Tang-Style Kung Fu Shirt -->
+  <path d="M335 305 L545 305 L560 555 L320 555 Z" fill="#ebe7de" stroke="#c8c2b4" stroke-width="4"/>
+  <!-- Traditional frog buttons -->
+  <g stroke="#2a2a2a" stroke-width="5">
+    <line x1="425" y1="355" x2="455" y2="355"/>
+    <line x1="425" y1="405" x2="455" y2="405"/>
+    <line x1="425" y1="455" x2="455" y2="455"/>
+  </g>
+  <!-- Thrusting Forward Palm Arm -->
+  <path d="M525 340 L675 385 L665 445 L515 425 Z" fill="#ebe7de"/>
+  <ellipse cx="685" cy="408" rx="34" ry="44" fill="#e6b892"/>
+  <!-- Back Guard Arm -->
+  <path d="M345 345 L215 440 L255 485 L360 420 Z" fill="#ebe7de"/>
+  <circle cx="228" cy="462" r="28" fill="#e6b892"/>
+  <!-- Head & Short Hair -->
+  <ellipse cx="440" cy="218" rx="68" ry="80" fill="#e6b892"/>
+  <path d="M372 205 Q380 125 440 122 Q505 125 508 205 Q465 170 372 205 Z" fill="#1a1817"/>
+</svg>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>主持人操作控台｜經典電影：聽聲辨影</title>
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/host.css" />
+</head>
+<body class="host-page">
+  <!-- 頂部狀態列 -->
+  <header class="host-topbar">
+    <div class="host-brand">
+      <h1 class="gold-text">經典電影：聽聲辨影 · 主持人控台</h1>
+      <span id="syncPill" class="sync-pill">
+        <span class="sync-dot"></span>
+        <span>雙螢幕即時同步中</span>
+      </span>
+    </div>
+    <div class="host-top-actions">
+      <button id="btnOpenAudience" class="btn">開啟觀眾投影視窗</button>
+      <button id="btnStartGame" class="btn btn-gold">開始遊戲</button>
+      <button id="btnRestartGame" class="btn btn-ghost">重新開始</button>
+    </div>
+  </header>
+
+  <div class="host-layout">
+    <!-- 左欄：15 題選單 -->
+    <aside class="question-sidebar">
+      <div class="sidebar-header">
+        <span>題目清單（15 題）</span>
+        <span id="sidebarProgress">01 / 15</span>
+      </div>
+      <div id="questionList" class="question-list"></div>
+    </aside>
+
+    <!-- 中欄：音訊控制 + 三階段揭露控制 + 觀眾畫面即時預覽 -->
+    <main class="host-center">
+      <!-- 1. 三階段提示與流程控制 -->
+      <section class="panel-card gold-outline">
+        <div class="panel-title">
+          <span>階段控制 · STAGE CONTROL</span>
+          <span id="currentQBadge">尚未開始（開場主視覺）</span>
+        </div>
+
+        <div class="stage-stepper">
+          <div class="step-box" data-step="1">
+            <div class="step-num">STAGE 1</div>
+            <div class="step-label">純聲音黑幕</div>
+          </div>
+          <div class="step-box" data-step="2">
+            <div class="step-num">STAGE 2</div>
+            <div class="step-label">場景＋剪影</div>
+          </div>
+          <div class="step-box" data-step="3">
+            <div class="step-num">STAGE 3</div>
+            <div class="step-label">半身局部揭露</div>
+          </div>
+          <div class="step-box" data-step="4">
+            <div class="step-num">STAGE 4</div>
+            <div class="step-label">典禮公布答案</div>
+          </div>
+        </div>
+
+        <div class="stage-controls-grid">
+          <button id="btnStage2" class="btn">揭露第二階段（場景＋剪影）</button>
+          <button id="btnStage3" class="btn">揭露第三階段（半身人物）</button>
+          <button id="btnRevealAnswer" class="btn btn-crimson">公布答案</button>
+          <button id="btnHideAnswer" class="btn btn-ghost">隱藏正確答案</button>
+        </div>
+
+        <div class="nav-controls-row">
+          <button id="btnPrevQ" class="btn btn-ghost">上一題</button>
+          <button id="btnResetQ" class="btn btn-ghost">重置目前題目</button>
+          <button id="btnNextQ" class="btn btn-gold">下一題</button>
+        </div>
+      </section>
+
+      <!-- 2. 聲音播放與自訂音檔管理 -->
+      <section class="panel-card">
+        <div class="panel-title">
+          <span>聲音控制 · AUDIO CONSOLE</span>
+          <span id="audioSourceTag" class="audio-source-tag">載入中...</span>
+        </div>
+
+        <div class="audio-controls-top">
+          <button id="btnPlayAudio" class="btn btn-gold">播放聲音</button>
+          <button id="btnPauseAudio" class="btn btn-ghost">暫停聲音</button>
+          <button id="btnReplayAudio" class="btn">重新播放</button>
+          <label class="btn btn-ghost" style="margin-left:auto;">
+            上傳本題音檔 (MP3/WAV)
+            <input id="audioUploadInput" type="file" accept="audio/*" hidden />
+          </label>
+          <button id="btnClearUpload" class="btn btn-ghost" style="display:none;">恢復預設</button>
+        </div>
+
+        <div class="audio-progress-wrap">
+          <span id="timeCurrent" class="time-text">00:00</span>
+          <input id="seekSlider" class="range-slider" type="range" min="0" max="1000" value="0" />
+          <span id="timeTotal" class="time-text">00:14</span>
+        </div>
+
+        <div class="audio-meta-row">
+          <div class="volume-box">
+            <span>音量</span>
+            <input id="volumeSlider" class="range-slider" type="range" min="0" max="100" value="85" />
+            <span id="volumeLabel" class="time-text" style="min-width:34px;">85%</span>
+          </div>
+          <button id="btnToggleAudioSource" class="btn btn-ghost" style="padding:6px 12px;font-size:12px;">改用內建離線音效</button>
+          <div id="audioExpectedPath" class="audio-source-tag">YouTube 公開音軌</div>
+        </div>
+
+        <!-- YouTube 隱藏音軌快速微調列（僅主持人可見，觀眾畫面零爆雷） -->
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.08);display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12px;">
+          <span style="color:var(--gold-main);font-weight:700;">YouTube 音軌：</span>
+          <input id="ytUrlInput" type="text" placeholder="貼上 YouTube 網址或 11 碼 ID" style="flex:1;min-width:160px;padding:6px 10px;border-radius:6px;border:1px solid rgba(216,175,86,0.3);background:#0a0b10;color:#f5f2ea;font-size:12px;" />
+          <input id="ytStartInput" type="number" min="0" placeholder="起(秒)" style="width:68px;padding:6px 8px;border-radius:6px;border:1px solid rgba(255,255,255,0.16);background:#0a0b10;color:#f5f2ea;font-size:12px;" />
+          <span>~</span>
+          <input id="ytEndInput" type="number" min="5" placeholder="訖(秒)" style="width:68px;padding:6px 8px;border-radius:6px;border:1px solid rgba(255,255,255,0.16);background:#0a0b10;color:#f5f2ea;font-size:12px;" />
+          <button id="btnSaveYt" class="btn" style="padding:6px 12px;font-size:12px;">套用音軌</button>
+        </div>
+
+        <div id="audioErrorAlert" class="audio-error-alert"></div>
+      </section>
+
+      <!-- 3. 觀眾投影畫面即時預覽 -->
+      <section class="panel-card">
+        <div class="panel-title">
+          <span>觀眾投影即時預覽 · LIVE MONITOR</span>
+          <span style="color:var(--text-muted);font-size:11px;">與投影大螢幕 100% 同步</span>
+        </div>
+        <div id="miniPreviewBox" class="mini-preview-frame">
+          <iframe id="miniPreviewIframe" src="audience.html?preview=1" title="觀眾畫面預覽"></iframe>
+        </div>
+      </section>
+    </main>
+
+    <!-- 右欄：主持人專屬答案與提詞區 -->
+    <aside class="host-right">
+      <div class="answer-card">
+        <div class="host-secret-tag">僅主持人可見 · 觀眾畫面絕不顯示</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span id="hostQCode" class="q-code" style="font-size:14px;">第 01 題</span>
+          <span id="hostDifficultyBadge" class="badge badge-easy">簡單</span>
+          <span id="hostGenre" style="font-size:12px;color:var(--text-muted);"></span>
+        </div>
+        <div id="hostAnswerTitle" class="host-answer-title">《鐵達尼號》</div>
+        <div id="hostAnswerEn" class="host-answer-en">Titanic (1997)</div>
+        <div style="font-size:12px;color:var(--text-muted);">可接受答案：</div>
+        <div id="hostAccepted" class="accepted-chips"></div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-title"><span>三階段提示摘要</span></div>
+        <div class="hint-list">
+          <div class="hint-row">
+            <strong>第一階段｜純聲音提示</strong>
+            <span id="hintAudio"></span>
+          </div>
+          <div class="hint-row">
+            <strong>第二階段｜場景＋剪影提示</strong>
+            <span id="hintScene"></span>
+          </div>
+          <div class="hint-row">
+            <strong>第三階段｜半身人物提示</strong>
+            <span id="hintChar"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-title"><span>主持人趣味介紹（揭曉後念稿）</span></div>
+        <div id="hostTrivia" class="trivia-box"></div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-title"><span>鍵盤快捷鍵</span></div>
+        <div class="shortcut-grid">
+          <div><kbd>Space</kbd> 播放／暫停</div>
+          <div><kbd>R</kbd> 重新播放</div>
+          <div><kbd>1</kbd> 黑幕模式</div>
+          <div><kbd>2</kbd> 第二階段</div>
+          <div><kbd>3</kbd> 第三階段</div>
+          <div><kbd>4</kbd> 公布答案</div>
+          <div><kbd>←</kbd> 上一題</div>
+          <div><kbd>→</kbd> 下一題</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="js/questions.js"></script>
+  <script src="js/sync-bus.js"></script>
+  <script src="js/audio-engine.js"></script>
+  <script src="js/host.js"></script>
+</body>
+</html>

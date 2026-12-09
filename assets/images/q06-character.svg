@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900">
+  <defs>
+    <linearGradient id="rex" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6b5e49"/><stop offset="55%" stop-color="#453c2e"/><stop offset="100%" stop-color="#242018"/>
+    </linearGradient>
+  </defs>
+  <!-- Powerful Tail & Torso -->
+  <path d="M845 550 Q690 480 565 455 Q450 430 385 520 Q365 620 455 680 L430 855 L525 855 L545 705 Q645 690 715 620 L860 585 Z" fill="url(#rex)"/>
+  <!-- Massive Neck & Roaring Head -->
+  <path d="M395 495 Q360 355 390 250 Q315 160 150 185 Q95 215 105 275 L270 305 L125 365 Q145 435 255 430 L345 415 L330 520 Z" fill="url(#rex)"/>
+  <!-- Open Roaring Mouth & Sharp Teeth -->
+  <path d="M120 278 L285 312 L142 364 Z" fill="#5e161a"/>
+  <g fill="#f5efe0">
+    <polygon points="135,280 148,308 160,285"/>
+    <polygon points="168,286 180,316 192,292"/>
+    <polygon points="200,293 212,320 224,298"/>
+    <polygon points="160,356 172,332 184,350"/>
+    <polygon points="195,346 206,324 218,340"/>
+  </g>
+  <!-- Fierce Amber Eye -->
+  <circle cx="295" cy="238" r="14" fill="#e8a72e"/>
+  <rect x="293" y="226" width="4" height="24" fill="#111"/>
+  <!-- Tiny T-Rex Arms -->
+  <path d="M395 535 L330 570 L345 595 L415 568 Z" fill="#4f4535"/>
+</svg>

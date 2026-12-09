@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900">
+  <defs>
+    <radialGradient id="wandSpark" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="35%" stop-color="#ffe066" stop-opacity="0.9"/><stop offset="100%" stop-color="#ffaa00" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Dark wizard robe -->
+  <path d="M275 385 Q430 345 585 385 L655 865 L205 865 Z" fill="#161822" stroke="#2d3247" stroke-width="4"/>
+  <!-- Crimson & Gold Striped Scarf -->
+  <path d="M325 365 Q430 415 535 365 L550 430 Q430 475 310 430 Z" fill="#8f1d22"/>
+  <rect x="355" y="420" width="76" height="275" rx="10" fill="#8f1d22"/>
+  <g fill="#e6b43c">
+    <rect x="355" y="455" width="76" height="22"/>
+    <rect x="355" y="515" width="76" height="22"/>
+    <rect x="355" y="575" width="76" height="22"/>
+    <rect x="355" y="635" width="76" height="22"/>
+  </g>
+  <!-- Head & messy dark hair -->
+  <ellipse cx="430" cy="248" rx="88" ry="102" fill="#f0c8a8"/>
+  <path d="M335 235 Q330 120 435 112 Q540 122 525 238 Q495 175 445 182 Q390 170 335 235 Z" fill="#1e1714"/>
+  <!-- Iconic round wire glasses -->
+  <g fill="none" stroke="#222" stroke-width="6">
+    <circle cx="395" cy="248" r="28" fill="#ffffff" fill-opacity="0.16"/>
+    <circle cx="468" cy="248" r="28" fill="#ffffff" fill-opacity="0.16"/>
+    <line x1="423" y1="248" x2="440" y2="248"/>
+  </g>
+  <!-- Arm raised holding wooden wand -->
+  <path d="M555 435 L685 375 L705 425 L565 505 Z" fill="#181b26"/>
+  <circle cx="695" cy="398" r="24" fill="#f0c8a8"/>
+  <line x1="705" y1="390" x2="815" y2="275" stroke="#6b4423" stroke-width="10" stroke-linecap="round"/>
+  <!-- Golden Magic Spark at Wand Tip -->
+  <circle cx="815" cy="275" r="78" fill="url(#wandSpark)"/>
+  <path d="M815 225 L825 265 L865 275 L825 285 L815 325 L805 285 L765 275 L805 265 Z" fill="#fffbe6"/>
+</svg>
