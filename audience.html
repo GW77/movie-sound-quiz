@@ -8,7 +8,29 @@
   <link rel="stylesheet" href="css/audience.css" />
 </head>
 <body class="audience-page">
-  <div id="stageRoot" class="stage-root mode-title stage-1 mask-mode-spotlight">
+  <!-- GPU 即時像素方格馬賽克 SVG Filter（透過 backdrop-filter 套用於跨網域 YouTube 動態影片上方） -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <!-- Stage 2 重度大格馬賽克（36x36 px 方塊） -->
+      <filter id="mosaicHeavy" x="0" y="0" width="100%" height="100%">
+        <feFlood x="8" y="8" height="2" width="2" />
+        <feComposite width="36" height="36" />
+        <feTile result="tile" />
+        <feComposite in="SourceGraphic" in2="tile" operator="in" />
+        <feMorphology operator="dilate" radius="18" />
+      </filter>
+      <!-- Stage 3 輕度細格馬賽克（14x14 px 方塊） -->
+      <filter id="mosaicLight" x="0" y="0" width="100%" height="100%">
+        <feFlood x="3" y="3" height="2" width="2" />
+        <feComposite width="14" height="14" />
+        <feTile result="tile" />
+        <feComposite in="SourceGraphic" in2="tile" operator="in" />
+        <feMorphology operator="dilate" radius="7" />
+      </filter>
+    </defs>
+  </svg>
+
+  <div id="stageRoot" class="stage-root mode-title stage-1 mask-mode-corner corner-bottom-right">
     <!-- 動態頒獎典禮聚光燈 -->
     <div class="spotlight-beam spotlight-left"></div>
     <div class="spotlight-beam spotlight-right"></div>
@@ -23,7 +45,7 @@
         <div class="gala-badge">ANNUAL GALA SPECIAL EDITION</div>
         <h1 class="gala-main-title gold-text">經典電影<br />聽聲辨影</h1>
         <div class="gala-divider"></div>
-        <p class="gala-subtitle">聆聽原片對白 · 窺見真實片段 · 揭曉影史傳奇</p>
+        <p class="gala-subtitle">跨世代經典 × 熱門動漫 · 真實片段逐步揭曉</p>
       </div>
       <div>
         <div class="gala-red-carpet"></div>
@@ -31,19 +53,25 @@
       </div>
     </section>
 
-    <!-- 核心：真實 YouTube 電影經典情節全銀幕播放器（Stage 1~4 全程驅動） -->
+    <!-- 核心：真實 YouTube 電影／動漫經典情節全銀幕播放器（Stage 1~4 全程驅動） -->
     <div id="movieVideoLayer" class="movie-video-layer">
       <div id="cinemaVideoCrop" class="cinema-video-crop">
         <div id="audienceYtMount"></div>
       </div>
 
+      <!-- 即時像素馬賽克濾鏡層（當切換為「動態馬賽克模式」時啟用） -->
+      <div id="videoMosaicLayer" class="video-mosaic-layer"></div>
+
       <!-- 永久防爆雷上下劇院黑邊（徹底遮蔽 YouTube 頂部影片標題列、頻道頭像與底部浮水印） -->
       <div class="cinema-letterbox-top"></div>
       <div class="cinema-letterbox-bottom"></div>
 
-      <!-- 三階段真實影片防直出遮罩層（Stage 1 全黑 / Stage 2 露出周圍真實動態場景、遮住中央人物 / Stage 3 聚光燈開半邊露出人物半身動作與道具 / Stage 4 全開） -->
+      <!-- 三階段真實影片遮罩層：
+           Stage 1：全黑幕
+           Stage 2：四角隨機一角開窗（左上／右上／左下／右下，不在正中間！）
+           Stage 3：大範圍周圍場景全亮（只遮住正中央主角臉部！）
+           Stage 4：遮罩全撤，100% 高清完整片段！ -->
       <div id="videoStageMask" class="video-stage-mask"></div>
-      <!-- 聚光燈金色光圈邊框（Stage 2/3 營造劇院窺視儀式感） -->
       <div id="videoApertureRing" class="video-aperture-ring"></div>
     </div>
 
@@ -51,7 +79,7 @@
     <div id="cornerQnum" class="corner-qnum">第 01 題</div>
 
     <!-- 右上角階段標籤（Stage 1 隱藏，Stage 2/3/4 顯示） -->
-    <div id="stagePill" class="stage-pill">第二階段｜動態場景提示</div>
+    <div id="stagePill" class="stage-pill">第二階段｜角落動態窺視</div>
 
     <!-- Stage 1：純聲音黑幕聲波指示（無任何電影資訊） -->
     <div id="blackoutHud" class="blackout-audio-hud">
@@ -65,7 +93,7 @@
       </div>
     </div>
 
-    <!-- Stage 4：金馬頒獎典禮揭曉大字（精簡下緣字卡，不擋真實電影精彩畫面） -->
+    <!-- Stage 4：金馬頒獎典禮揭曉大字 -->
     <div id="answerBanner" class="answer-banner compact">
       <div class="answer-eyebrow">THE ANSWER IS · 經典揭曉</div>
       <h2 id="answerTitle" class="answer-title gold-text"></h2>
@@ -80,8 +108,8 @@
       <button class="btn btn-gold" data-act="start">開始</button>
       <button class="btn" data-act="play">播放／暫停</button>
       <button class="btn" data-act="replay">重播片段</button>
-      <button class="btn" data-act="s2">第二階段(看場景)</button>
-      <button class="btn" data-act="s3">第三階段(看半身)</button>
+      <button class="btn" data-act="s2">第二階段(角落/重馬賽克)</button>
+      <button class="btn" data-act="s3">第三階段(大景/輕馬賽克)</button>
       <button class="btn btn-crimson" data-act="s4">公布答案</button>
       <button class="btn btn-ghost" data-act="prev">上一題</button>
       <button class="btn btn-ghost" data-act="next">下一題</button>

@@ -50,11 +50,11 @@
           </div>
           <div class="step-box" data-step="2">
             <div class="step-num">STAGE 2</div>
-            <div class="step-label">動態場景影片</div>
+            <div class="step-label">四角窺視／重馬賽克</div>
           </div>
           <div class="step-box" data-step="3">
             <div class="step-num">STAGE 3</div>
-            <div class="step-label">動態半身影片</div>
+            <div class="step-label">周圍大景／輕馬賽克</div>
           </div>
           <div class="step-box" data-step="4">
             <div class="step-num">STAGE 4</div>
@@ -63,18 +63,19 @@
         </div>
 
         <div class="stage-controls-grid">
-          <button id="btnStage2" class="btn">揭露第二階段（播動態場景影片）</button>
-          <button id="btnStage3" class="btn">揭露第三階段（播動態半身影片）</button>
+          <button id="btnStage2" class="btn">揭露第二階段（四角窺視／重馬賽克）</button>
+          <button id="btnStage3" class="btn">揭露第三階段（周圍大景／輕馬賽克）</button>
           <button id="btnRevealAnswer" class="btn btn-crimson">公布答案＋播完整片段</button>
           <button id="btnHideAnswer" class="btn btn-ghost">隱藏正確答案</button>
         </div>
 
-        <!-- 真實影片遮罩風格即時切換 -->
+        <!-- 真實影片遮罩風格即時切換（四角隨機窺視 vs 即時像素馬賽克） -->
         <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border-subtle);display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;">
-          <span style="color:var(--gold-main);font-weight:700;">二三階段影片遮罩風格：</span>
-          <button type="button" class="btn btn-gold mask-mode-btn" data-mask="spotlight" style="padding:5px 11px;font-size:12px;">中央遮人物（看周圍場景）</button>
-          <button type="button" class="btn btn-ghost mask-mode-btn" data-mask="blur" style="padding:5px 11px;font-size:12px;">全畫面動態柔焦漸清</button>
-          <button type="button" class="btn btn-ghost mask-mode-btn" data-mask="peephole" style="padding:5px 11px;font-size:12px;">劇院聚光燈窺視窗</button>
+          <span style="color:var(--gold-main);font-weight:700;">二三階段揭露風格：</span>
+          <button type="button" class="btn btn-gold mask-mode-btn" data-mask="corner" style="padding:5px 11px;font-size:12px;">四角開窗 → 周圍大景</button>
+          <button type="button" class="btn btn-ghost mask-mode-btn" data-mask="mosaic" style="padding:5px 11px;font-size:12px;">全畫面動態馬賽克（重→輕）</button>
+          <button type="button" class="btn btn-ghost mask-mode-btn" data-mask="combo" style="padding:5px 11px;font-size:12px;">四角高清＋其餘馬賽克</button>
+          <button type="button" id="btnRandomCorner" class="btn" style="padding:5px 11px;font-size:12px;margin-left:auto;">隨機換一角</button>
         </div>
 
         <div class="nav-controls-row">
@@ -166,11 +167,11 @@
             <span id="hintAudio"></span>
           </div>
           <div class="hint-row">
-            <strong>第二階段｜場景＋剪影提示</strong>
+            <strong>第二階段｜四角局部窺視／重度馬賽克</strong>
             <span id="hintScene"></span>
           </div>
           <div class="hint-row">
-            <strong>第三階段｜半身人物提示</strong>
+            <strong>第三階段｜周圍大景揭露／輕度馬賽克</strong>
             <span id="hintChar"></span>
           </div>
         </div>

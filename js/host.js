@@ -159,12 +159,25 @@
       btnRevealAnswer.textContent = state.stage === 4 ? "已公布答案（完整片段放映中）" : "公布答案＋播完整片段";
     }
 
-    const curMask = state.maskMode || "spotlight";
+    let curMask = state.maskMode || "corner";
+    if (!["corner", "mosaic", "combo"].includes(curMask)) curMask = "corner";
     document.querySelectorAll(".mask-mode-btn").forEach((b) => {
       const active = b.dataset.mask === curMask;
       b.classList.toggle("btn-gold", active);
       b.classList.toggle("btn-ghost", !active);
     });
+
+    const CORNER_NAMES = {
+      "top-left": "左上角",
+      "top-right": "右上角",
+      "bottom-left": "左下角",
+      "bottom-right": "右下角"
+    };
+    const activeCorner = state.cornerOverride || q.corner || "bottom-right";
+    const btnRandomCorner = document.getElementById("btnRandomCorner");
+    if (btnRandomCorner) {
+      btnRandomCorner.textContent = `換一角（目前：${CORNER_NAMES[activeCorner] || "右下角"}）`;
+    }
 
     // 右側主持人專用資訊（絕不同步至觀眾端）
     hostQCode.textContent = `第 ${q.code} 題`;
@@ -178,8 +191,8 @@
       .join("");
 
     hintAudio.textContent = q.audioHint;
-    hintScene.textContent = q.sceneHint;
-    hintChar.textContent = q.characterHint;
+    hintScene.textContent = q.stage2Hint || q.sceneHint || "";
+    hintChar.textContent = q.stage3Hint || q.characterHint || "";
     hostTrivia.textContent = q.hostTrivia;
 
     const ytCfg = audioEngine.getYouTubeConfig(q);
@@ -216,6 +229,7 @@
     clearAudioError();
     state.questionIndex = clamped;
     state.stage = 1; // 切題自動重置提示階段為 Stage 1（黑幕模式）
+    state.cornerOverride = null; // 回到該題預設隨機角落
     state.started = true;
     await audioEngine.loadQuestion(QUESTIONS[clamped]);
     syncAndRender();
@@ -260,10 +274,22 @@
 
   document.querySelectorAll(".mask-mode-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      state.maskMode = btn.dataset.mask || "spotlight";
+      state.maskMode = btn.dataset.mask || "corner";
       syncAndRender();
     });
   });
+
+  const btnRandomCorner = document.getElementById("btnRandomCorner");
+  if (btnRandomCorner) {
+    btnRandomCorner.addEventListener("click", () => {
+      const CORNERS = ["top-left", "top-right", "bottom-left", "bottom-right"];
+      const q = QUESTIONS[state.questionIndex];
+      const cur = state.cornerOverride || q?.corner || "bottom-right";
+      const others = CORNERS.filter((c) => c !== cur);
+      state.cornerOverride = others[Math.floor(Math.random() * others.length)];
+      syncAndRender();
+    });
+  }
 
   // 公布答案（若尚未到 Stage 3，啟用 3 秒內二次確認防誤觸爆雷；公布答案時自動在大螢幕放映真實電影經典情節影片！）
   btnRevealAnswer.addEventListener("click", async () => {
