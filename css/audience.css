@@ -295,6 +295,80 @@ body.audience-page {
   filter: brightness(0.55) contrast(1.08) blur(2px);
 }
 
+/* ---------- 真實電影經典情節影片全銀幕放映層 ---------- */
+.movie-video-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+  transition: opacity 0.85s ease;
+}
+
+.stage-root.video-visible .movie-video-layer {
+  opacity: 1;
+}
+
+/* 當真實電影畫面放映時，收起靜態人物圖層避免擋住電影情節畫面 */
+.stage-root.video-visible .character-stage {
+  opacity: 0 !important;
+  transition: opacity 0.5s ease;
+}
+
+/* 微幅放大 1.15 倍並加上上下劇院遮幅，徹底裁切隱藏 YouTube 頂部標題列與浮水印 */
+.cinema-video-crop {
+  position: absolute;
+  inset: 0;
+  transform: scale(1.15);
+  transform-origin: center center;
+  pointer-events: none;
+}
+
+.cinema-video-crop iframe {
+  width: 100vw;
+  height: 100vh;
+  border: 0;
+  pointer-events: none;
+}
+
+.cinema-letterbox-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 7vh;
+  background: linear-gradient(180deg, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.65) 65%, transparent 100%);
+  z-index: 2;
+}
+
+.cinema-letterbox-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 9vh;
+  background: linear-gradient(0deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.5) 65%, transparent 100%);
+  z-index: 2;
+}
+
+/* Stage 4 播放真實電影片段時，支援收合片名字卡讓全場純看精彩畫面 */
+.answer-banner.compact {
+  padding: 16px 28px 18px;
+  background: linear-gradient(180deg, transparent 0%, rgba(4, 4, 6, 0.88) 100%);
+}
+.answer-banner.compact .answer-eyebrow {
+  display: none;
+}
+.answer-banner.compact .answer-title {
+  font-size: clamp(26px, 3vw, 46px);
+}
+.answer-banner.compact .answer-meta {
+  font-size: clamp(12px, 1vw, 16px);
+  margin-top: 4px;
+}
+
 .scene-vignette {
   position: absolute;
   inset: 0;

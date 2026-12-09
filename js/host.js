@@ -156,7 +156,7 @@
     btnNextQ.disabled = state.questionIndex === QUESTIONS.length - 1;
 
     if (!answerArmed) {
-      btnRevealAnswer.textContent = state.stage === 4 ? "已公布答案" : "公布答案";
+      btnRevealAnswer.textContent = state.stage === 4 ? "已公布答案（放映片段中）" : "公布答案＋播經典片段";
     }
 
     // 右側主持人專用資訊（絕不同步至觀眾端）
@@ -190,10 +190,14 @@
   function disarmAnswer() {
     answerArmed = false;
     clearTimeout(answerArmedTimer);
-    btnRevealAnswer.textContent = state.stage === 4 ? "已公布答案" : "公布答案";
+    btnRevealAnswer.textContent = state.stage === 4 ? "已公布答案（放映片段中）" : "公布答案＋播經典片段";
   }
 
   function syncAndRender() {
+    const q = QUESTIONS[state.questionIndex];
+    if (q) {
+      state.ytConfig = audioEngine.getYouTubeConfig(q);
+    }
     bus.publish(state);
     renderHostUI();
   }
@@ -243,17 +247,20 @@
   btnStage2.addEventListener("click", () => setStage(2));
   btnStage3.addEventListener("click", () => setStage(3));
 
-  // 公布答案（若尚未到 Stage 3，啟用 3 秒內二次確認防誤觸爆雷）
-  btnRevealAnswer.addEventListener("click", () => {
+  // 公布答案（若尚未到 Stage 3，啟用 3 秒內二次確認防誤觸爆雷；公布答案時自動在大螢幕放映真實電影經典情節影片！）
+  btnRevealAnswer.addEventListener("click", async () => {
     if (state.stage === 4) return;
     if (state.stage < 3 && !answerArmed) {
       answerArmed = true;
-      btnRevealAnswer.textContent = "尚未顯示第三階段，再按一次確認公布";
+      btnRevealAnswer.textContent = "尚未顯示第三階段，再按一次確認公布並播影片";
       clearTimeout(answerArmedTimer);
       answerArmedTimer = setTimeout(disarmAnswer, 3000);
       return;
     }
     setStage(4);
+    if (!audioEngine.isPlaying) {
+      await audioEngine.replay();
+    }
   });
 
   btnHideAnswer.addEventListener("click", () => {
