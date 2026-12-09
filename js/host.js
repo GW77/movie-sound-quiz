@@ -156,8 +156,15 @@
     btnNextQ.disabled = state.questionIndex === QUESTIONS.length - 1;
 
     if (!answerArmed) {
-      btnRevealAnswer.textContent = state.stage === 4 ? "已公布答案（放映片段中）" : "公布答案＋播經典片段";
+      btnRevealAnswer.textContent = state.stage === 4 ? "已公布答案（完整片段放映中）" : "公布答案＋播完整片段";
     }
+
+    const curMask = state.maskMode || "spotlight";
+    document.querySelectorAll(".mask-mode-btn").forEach((b) => {
+      const active = b.dataset.mask === curMask;
+      b.classList.toggle("btn-gold", active);
+      b.classList.toggle("btn-ghost", !active);
+    });
 
     // 右側主持人專用資訊（絕不同步至觀眾端）
     hostQCode.textContent = `第 ${q.code} 題`;
@@ -214,11 +221,15 @@
     syncAndRender();
   }
 
-  function setStage(stageNum) {
+  async function setStage(stageNum) {
     disarmAnswer();
     state.started = true;
     state.stage = stageNum;
     syncAndRender();
+    // 進入 Stage 2 / 3 / 4 時自動啟動真實電影片段播放，讓觀眾直接看動態影片猜題！
+    if (stageNum >= 2 && !audioEngine.isPlaying) {
+      await audioEngine.play();
+    }
   }
 
   // ==================== 事件綁定 ====================
@@ -246,6 +257,13 @@
 
   btnStage2.addEventListener("click", () => setStage(2));
   btnStage3.addEventListener("click", () => setStage(3));
+
+  document.querySelectorAll(".mask-mode-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.maskMode = btn.dataset.mask || "spotlight";
+      syncAndRender();
+    });
+  });
 
   // 公布答案（若尚未到 Stage 3，啟用 3 秒內二次確認防誤觸爆雷；公布答案時自動在大螢幕放映真實電影經典情節影片！）
   btnRevealAnswer.addEventListener("click", async () => {

@@ -1,6 +1,9 @@
 /**
- * 觀眾投影畫面端控制器（audience.html）
- * 支援：Stage 1 黑幕聽原片對白/音效 → Stage 2 場景純黑剪影 → Stage 3 半身揭露 → Stage 4 全銀幕播放真實 YouTube 電影經典情節片段！
+ * 觀眾投影畫面端控制器（audience.html）— 100% 真實 YouTube 電影經典情節動態猜題版
+ * Stage 1：黑幕聽原片對白與音效
+ * Stage 2：直接播放真實 YouTube 電影動態畫面（遮住中央主角／露出周圍真實動態場景，或動態柔焦）
+ * Stage 3：直接播放真實 YouTube 電影動態畫面（聚光燈半開，露出主角半身動作、服裝與手持道具）
+ * Stage 4：遮罩全開！100% 完整高清電影經典名場面＋頒獎典禮金色片名
  */
 (function () {
   const QUESTIONS = window.MOVIE_QUESTIONS || [];
@@ -12,11 +15,6 @@
   const cornerQnum = document.getElementById("cornerQnum");
   const stagePill = document.getElementById("stagePill");
   const audioRings = document.getElementById("audioRings");
-  const sceneImg = document.getElementById("sceneImg");
-  const characterFrame = document.getElementById("characterFrame");
-  const charSilhouette = document.getElementById("charSilhouette");
-  const charReveal = document.getElementById("charReveal");
-  const answerBanner = document.getElementById("answerBanner");
   const answerTitle = document.getElementById("answerTitle");
   const answerMeta = document.getElementById("answerMeta");
   const btnFullscreen = document.getElementById("btnFullscreen");
@@ -36,7 +34,7 @@
   let localAudio = null;
 
   // ==================== 觀眾大螢幕 YouTube 電影經典情節播放器 ====================
-  // 預設靜音播放畫面（確保 Chrome 跨分頁 100% 自動播放不卡權限，聲音由主持人端同步播出，零回音！）
+  // 投影端畫面靜音同步播放（100% 繞過 Chrome 跨視窗自動播放封鎖，聲音由主持人端同步播出、零回音）
   let ytPlayer = null;
   let ytReady = false;
   let currentVideoId = "";
@@ -91,6 +89,17 @@
           ytReady = true;
           ytPlayer.mute();
           syncVideoPlayback(currentState);
+        },
+        onStateChange: (ev) => {
+          // 若片段播到結尾而在 Stage 2/3/4 猜題中，自動循環重播該精華區段讓觀眾持續看畫面猜題！
+          if (ev.data === window.YT.PlayerState.ENDED && currentState.started && (currentState.stage >= 2)) {
+            const q = QUESTIONS[currentState.questionIndex || 0];
+            const ytCfg = currentState.ytConfig || q?.youtube;
+            if (ytCfg) {
+              ytPlayer.seekTo(ytCfg.start || 0, true);
+              ytPlayer.playVideo();
+            }
+          }
         }
       }
     });
@@ -105,15 +114,14 @@
     const ytCfg = (state.ytConfig && state.ytConfig.videoId) ? state.ytConfig : q.youtube;
     if (!ytCfg || !ytCfg.videoId) return;
 
-    const showVideo = Boolean(
-      state.started &&
-      state.audio?.sourceType === "youtube" &&
-      (state.stage === 4 || state.showSceneVideo)
+    // 只要進入 Stage 2 / Stage 3 / Stage 4，大螢幕就一定要播放真實 YouTube 電影動態畫面！
+    const shouldPlayVisual = Boolean(
+      state.started && (state.stage >= 2 || state.audio?.isPlaying)
     );
 
     if (currentVideoId !== ytCfg.videoId) {
       currentVideoId = ytCfg.videoId;
-      if (showVideo) {
+      if (shouldPlayVisual) {
         ytPlayer.loadVideoById({ videoId: ytCfg.videoId, startSeconds: ytCfg.start || 0 });
       } else {
         ytPlayer.cueVideoById({ videoId: ytCfg.videoId, startSeconds: ytCfg.start || 0 });
@@ -121,23 +129,27 @@
       return;
     }
 
-    if (showVideo) {
-      const targetTime = (ytCfg.start || 0) + (state.audio?.currentTime || 0);
+    const pState = ytPlayer.getPlayerState?.();
+    if (shouldPlayVisual) {
+      const clipStart = ytCfg.start || 0;
+      const clipEnd = ytCfg.end || (clipStart + 45);
       const cur = ytPlayer.getCurrentTime?.() || 0;
-      const pState = ytPlayer.getPlayerState?.();
-      if (Math.abs(cur - targetTime) > 2.2) {
-        ytPlayer.seekTo(targetTime, true);
-      }
-      if (state.audio?.isPlaying || state.stage === 4) {
-        if (pState !== window.YT.PlayerState.PLAYING) {
-          ytPlayer.mute();
-          ytPlayer.playVideo();
+
+      // 若主持人音軌正在播放，與主持人音軌秒數對齊；若主持人音軌已暫停但在 Stage 2/3/4，讓動態畫面在區間內循環播放供觀眾看畫面猜題
+      if (state.audio?.isPlaying && state.audio?.sourceType === "youtube") {
+        const targetTime = clipStart + (state.audio.currentTime || 0);
+        if (Math.abs(cur - targetTime) > 2.2) {
+          ytPlayer.seekTo(targetTime, true);
         }
-      } else if (pState === window.YT.PlayerState.PLAYING) {
-        ytPlayer.pauseVideo();
+      } else if (cur < clipStart - 1 || cur >= clipEnd) {
+        ytPlayer.seekTo(clipStart, true);
+      }
+
+      if (pState !== window.YT.PlayerState.PLAYING && pState !== window.YT.PlayerState.BUFFERING) {
+        ytPlayer.mute();
+        ytPlayer.playVideo();
       }
     } else {
-      const pState = ytPlayer.getPlayerState?.();
       if (pState === window.YT.PlayerState.PLAYING) {
         ytPlayer.pauseVideo();
       }
@@ -156,7 +168,7 @@
   resizeCanvas();
 
   function burstGoldParticles() {
-    const count = isPreview ? 30 : 85;
+    const count = isPreview ? 28 : 80;
     particles = [];
     for (let i = 0; i < count; i++) {
       particles.push({
@@ -164,8 +176,8 @@
         y: canvas.height * (0.2 + Math.random() * 0.65),
         vx: (Math.random() - 0.5) * 1.4,
         vy: -0.6 - Math.random() * 1.8,
-        size: 1.5 + Math.random() * 3.6,
-        alpha: 0.35 + Math.random() * 0.55,
+        size: 1.5 + Math.random() * 3.5,
+        alpha: 0.35 + Math.random() * 0.5,
         twinkle: Math.random() * Math.PI * 2
       });
     }
@@ -207,9 +219,9 @@
   // ==================== 畫面狀態渲染 ====================
   const STAGE_LABELS = {
     1: "第一階段｜純聲音黑幕",
-    2: "第二階段｜場景剪影",
-    3: "第三階段｜半身人物揭露",
-    4: "經典重現｜正確答案"
+    2: "第二階段｜動態場景畫面提示",
+    3: "第三階段｜動態人物局部揭露",
+    4: "經典揭曉｜完整電影片段"
   };
 
   function render(state) {
@@ -221,23 +233,18 @@
     const stage = state.stage || 1;
     const started = Boolean(state.started);
     const ytCfg = (state.ytConfig && state.ytConfig.videoId) ? state.ytConfig : q.youtube;
+    const maskMode = state.maskMode || "spotlight"; // "spotlight" | "blur" | "peephole"
 
     // 1. 開場主視覺控制
     stageRoot.classList.toggle("mode-title", !started);
     titleScreen.classList.toggle("hidden", started);
 
-    // 2. 四階段 class 與真實電影片段顯示狀態
+    // 2. 四階段 class 與影片遮罩模式切換
     stageRoot.classList.remove("stage-1", "stage-2", "stage-3", "stage-4");
     stageRoot.classList.add(`stage-${stage}`);
 
-    const showRealVideo = Boolean(
-      started &&
-      (state.audio?.sourceType === "youtube" || !state.audio?.sourceType) &&
-      ytCfg?.videoId &&
-      (stage === 4 || state.showSceneVideo)
-    );
-    stageRoot.classList.toggle("video-visible", showRealVideo);
-    answerBanner.classList.toggle("compact", Boolean(showRealVideo || state.compactBanner));
+    stageRoot.classList.remove("mask-mode-spotlight", "mask-mode-blur", "mask-mode-peephole");
+    stageRoot.classList.add(`mask-mode-${maskMode}`);
 
     // 3. 角落題號與階段標籤
     cornerQnum.textContent = `第 ${q.code} 題`;
@@ -248,13 +255,9 @@
     const isPlaying = Boolean(state.audio && state.audio.isPlaying);
     audioRings.classList.toggle("playing", isPlaying);
 
-    // 5. 切題時預載圖片與 YouTube 經典情節片段
+    // 5. 載入並同步真實 YouTube 電影片段
     if (lastQuestionId !== q.id) {
       lastQuestionId = q.id;
-      sceneImg.src = q.sceneImage;
-      charSilhouette.src = q.characterImage;
-      charReveal.src = q.characterImage;
-      characterFrame.dataset.mask = q.revealMask || "right-half";
       if (ytCfg?.videoId) {
         ensureAudienceYt(ytCfg.videoId, ytCfg.start || 0);
       }
@@ -344,9 +347,11 @@
       } else if (act === "s2") {
         next.started = true;
         next.stage = 2;
+        if (!engine.isPlaying) await engine.play();
       } else if (act === "s3") {
         next.started = true;
         next.stage = 3;
+        if (!engine.isPlaying) await engine.play();
       } else if (act === "s4") {
         next.started = true;
         next.stage = 4;
