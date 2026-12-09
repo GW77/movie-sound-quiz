@@ -230,9 +230,8 @@
     const started = Boolean(state.started);
     const ytCfg = (state.ytConfig && state.ytConfig.videoId) ? state.ytConfig : q.youtube;
 
-    // 支援三種遮罩模式：corner（預設：四角開窗->周圍大景）、mosaic（純動態像素馬賽克重->輕）、combo（四角高清+其餘馬賽克）
-    let maskMode = state.maskMode || "corner";
-    if (!["corner", "mosaic", "combo"].includes(maskMode)) maskMode = "corner";
+    let maskMode = state.maskMode || "mosaic";
+    if (!["corner", "mosaic"].includes(maskMode)) maskMode = "mosaic";
 
     // 四角隨機位置：優先讀主持人即時切換的 cornerOverride，否則讀題目預設隨機角
     const corner = state.cornerOverride || q.corner || "bottom-right";
@@ -243,7 +242,7 @@
     stageRoot.classList.remove("stage-1", "stage-2", "stage-3", "stage-4");
     stageRoot.classList.add(`stage-${stage}`);
 
-    stageRoot.classList.remove("mask-mode-corner", "mask-mode-mosaic", "mask-mode-combo");
+    stageRoot.classList.remove("mask-mode-corner", "mask-mode-mosaic");
     stageRoot.classList.add(`mask-mode-${maskMode}`);
 
     stageRoot.classList.remove("corner-top-left", "corner-top-right", "corner-bottom-left", "corner-bottom-right");

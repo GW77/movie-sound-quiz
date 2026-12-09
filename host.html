@@ -69,12 +69,11 @@
           <button id="btnHideAnswer" class="btn btn-ghost">隱藏正確答案</button>
         </div>
 
-        <!-- 真實影片遮罩風格即時切換（四角隨機窺視 vs 即時像素馬賽克） -->
+        <!-- 真實影片遮罩風格即時切換（前置馬賽克毛玻璃濾鏡 vs 四角隨機開窗） -->
         <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border-subtle);display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;">
           <span style="color:var(--gold-main);font-weight:700;">二三階段揭露風格：</span>
-          <button type="button" class="btn btn-gold mask-mode-btn" data-mask="corner" style="padding:5px 11px;font-size:12px;">四角開窗 → 周圍大景</button>
-          <button type="button" class="btn btn-ghost mask-mode-btn" data-mask="mosaic" style="padding:5px 11px;font-size:12px;">全畫面動態馬賽克（重→輕）</button>
-          <button type="button" class="btn btn-ghost mask-mode-btn" data-mask="combo" style="padding:5px 11px;font-size:12px;">四角高清＋其餘馬賽克</button>
+          <button type="button" class="btn btn-gold mask-mode-btn" data-mask="mosaic" style="padding:5px 11px;font-size:12px;">前置馬賽克濾鏡（重→輕）</button>
+          <button type="button" class="btn btn-ghost mask-mode-btn" data-mask="corner" style="padding:5px 11px;font-size:12px;">四角開窗 → 周圍大景</button>
           <button type="button" id="btnRandomCorner" class="btn" style="padding:5px 11px;font-size:12px;margin-left:auto;">隨機換一角</button>
         </div>
 

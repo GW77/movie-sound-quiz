@@ -146,7 +146,7 @@ body.audience-page {
   transform: scale(1.18);
   transform-origin: center center;
   pointer-events: none;
-  transition: opacity 0.55s ease;
+  transition: opacity 0.55s ease, filter 0.75s ease;
 }
 
 .cinema-video-crop iframe {
@@ -165,36 +165,52 @@ body.audience-page {
   opacity: 1;
 }
 
-/* ---------- GPU 即時像素方格馬賽克層（取代舊版柔焦模糊！） ---------- */
+/* ---------- 純 GPU 硬體加速「前置馬賽克毛玻璃濾鏡層」（零黑畫面、零閃爍、跨瀏覽器 60fps） ---------- */
 .video-mosaic-layer {
   position: absolute;
   inset: 0;
   z-index: 5;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.45s ease;
+  transition: opacity 0.55s ease, background-size 0.6s ease;
 }
 
-/* 當選擇「動態馬賽克模式（mask-mode-mosaic）」時：
-   Stage 2：36px 粗顆粒重度像素馬賽克
-   Stage 3：14px 細顆粒輕度像素馬賽克
-   Stage 4：完全移除馬賽克，高清揭曉！ */
+/* 當選擇「前置馬賽克濾鏡模式（mask-mode-mosaic）」時：
+   Stage 2：影片套用 GPU 模糊 + 前方疊加 26x26px 立體毛玻璃馬賽克方磚濾鏡
+   Stage 3：模糊減輕 + 前方疊加 12x12px 細格毛玻璃馬賽克方磚濾鏡
+   Stage 4：濾鏡完全退去，100% 高清原片！ */
+.stage-root.mask-mode-mosaic.stage-2 .cinema-video-crop {
+  filter: blur(15px) contrast(1.08) saturate(1.12);
+}
+
 .stage-root.mask-mode-mosaic.stage-2 .video-mosaic-layer {
   opacity: 1;
-  -webkit-backdrop-filter: url(#mosaicHeavy);
-  backdrop-filter: url(#mosaicHeavy);
+  background-image:
+    radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.02) 52%, rgba(0, 0, 0, 0.18) 100%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.14) 0px, rgba(255, 255, 255, 0.05) 2px, transparent 2px, transparent 24px, rgba(0, 0, 0, 0.32) 24px, rgba(0, 0, 0, 0.32) 26px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.14) 0px, rgba(255, 255, 255, 0.05) 2px, transparent 2px, transparent 24px, rgba(0, 0, 0, 0.32) 24px, rgba(0, 0, 0, 0.32) 26px);
+  background-size: 26px 26px;
+}
+
+.stage-root.mask-mode-mosaic.stage-3 .cinema-video-crop {
+  filter: blur(6px) contrast(1.05) saturate(1.08);
 }
 
 .stage-root.mask-mode-mosaic.stage-3 .video-mosaic-layer {
   opacity: 1;
-  -webkit-backdrop-filter: url(#mosaicLight);
-  backdrop-filter: url(#mosaicLight);
+  background-image:
+    radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.01) 52%, rgba(0, 0, 0, 0.14) 100%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.11) 0px, transparent 1.5px, transparent 10.5px, rgba(0, 0, 0, 0.26) 10.5px, rgba(0, 0, 0, 0.26) 12px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.11) 0px, transparent 1.5px, transparent 10.5px, rgba(0, 0, 0, 0.26) 10.5px, rgba(0, 0, 0, 0.26) 12px);
+  background-size: 12px 12px;
+}
+
+.stage-root.stage-4 .cinema-video-crop {
+  filter: none !important;
 }
 
 .stage-root.stage-4 .video-mosaic-layer {
   opacity: 0 !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
 }
 
 /* 永久上下劇院遮幅（防 YouTube 標題列閃現） */
@@ -284,48 +300,10 @@ body.audience-page {
   );
 }
 
-/* ===== 模式 B（mask-mode-mosaic）：全畫面即時像素馬賽克漸清模式 =====
-   Stage 2：全畫面大格重度馬賽克（無黑塊遮擋，看馬賽克動態色塊猜題）
-   Stage 3：全畫面細格輕度馬賽克 */
+/* ===== 模式 B（mask-mode-mosaic）：全畫面前置馬賽克毛玻璃濾鏡漸清模式 ===== */
 .stage-root.mask-mode-mosaic.stage-2 .video-stage-mask,
 .stage-root.mask-mode-mosaic.stage-3 .video-stage-mask {
-  background: radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
-}
-
-/* ===== 模式 C（mask-mode-combo）：角落馬賽克＋角落高清雙重挑戰 =====
-   Stage 2：四角隨機一角高清開窗，其餘區域呈現重度像素馬賽克！
-   Stage 3：周圍大範圍場景高清，正中央主角區域打上像素馬賽克！ */
-.stage-root.mask-mode-combo.stage-2 .video-mosaic-layer {
-  opacity: 1;
-  -webkit-backdrop-filter: url(#mosaicHeavy);
-  backdrop-filter: url(#mosaicHeavy);
-}
-.stage-root.mask-mode-combo.stage-2.corner-top-left .video-mosaic-layer {
-  -webkit-mask-image: radial-gradient(ellipse 25vw 24vh at 23% 28%, transparent 0%, transparent 76%, #000 92%);
-  mask-image: radial-gradient(ellipse 25vw 24vh at 23% 28%, transparent 0%, transparent 76%, #000 92%);
-}
-.stage-root.mask-mode-combo.stage-2.corner-top-right .video-mosaic-layer {
-  -webkit-mask-image: radial-gradient(ellipse 25vw 24vh at 77% 28%, transparent 0%, transparent 76%, #000 92%);
-  mask-image: radial-gradient(ellipse 25vw 24vh at 77% 28%, transparent 0%, transparent 76%, #000 92%);
-}
-.stage-root.mask-mode-combo.stage-2.corner-bottom-left .video-mosaic-layer {
-  -webkit-mask-image: radial-gradient(ellipse 25vw 24vh at 23% 72%, transparent 0%, transparent 76%, #000 92%);
-  mask-image: radial-gradient(ellipse 25vw 24vh at 23% 72%, transparent 0%, transparent 76%, #000 92%);
-}
-.stage-root.mask-mode-combo.stage-2.corner-bottom-right .video-mosaic-layer {
-  -webkit-mask-image: radial-gradient(ellipse 25vw 24vh at 77% 72%, transparent 0%, transparent 76%, #000 92%);
-  mask-image: radial-gradient(ellipse 25vw 24vh at 77% 72%, transparent 0%, transparent 76%, #000 92%);
-}
-.stage-root.mask-mode-combo.stage-3 .video-mosaic-layer {
-  opacity: 1;
-  -webkit-backdrop-filter: url(#mosaicHeavy);
-  backdrop-filter: url(#mosaicHeavy);
-  -webkit-mask-image: radial-gradient(ellipse 35% 44% at 50% 50%, #000 0%, #000 80%, transparent 95%);
-  mask-image: radial-gradient(ellipse 35% 44% at 50% 50%, #000 0%, #000 80%, transparent 95%);
-}
-.stage-root.mask-mode-combo.stage-2 .video-stage-mask,
-.stage-root.mask-mode-combo.stage-3 .video-stage-mask {
-  background: transparent;
+  background: radial-gradient(ellipse at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.52) 100%);
 }
 
 /* Stage 4：100% 解除所有遮罩與馬賽克！ */

@@ -8,29 +8,7 @@
   <link rel="stylesheet" href="css/audience.css" />
 </head>
 <body class="audience-page">
-  <!-- GPU 即時像素方格馬賽克 SVG Filter（透過 backdrop-filter 套用於跨網域 YouTube 動態影片上方） -->
-  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
-    <defs>
-      <!-- Stage 2 重度大格馬賽克（36x36 px 方塊） -->
-      <filter id="mosaicHeavy" x="0" y="0" width="100%" height="100%">
-        <feFlood x="8" y="8" height="2" width="2" />
-        <feComposite width="36" height="36" />
-        <feTile result="tile" />
-        <feComposite in="SourceGraphic" in2="tile" operator="in" />
-        <feMorphology operator="dilate" radius="18" />
-      </filter>
-      <!-- Stage 3 輕度細格馬賽克（14x14 px 方塊） -->
-      <filter id="mosaicLight" x="0" y="0" width="100%" height="100%">
-        <feFlood x="3" y="3" height="2" width="2" />
-        <feComposite width="14" height="14" />
-        <feTile result="tile" />
-        <feComposite in="SourceGraphic" in2="tile" operator="in" />
-        <feMorphology operator="dilate" radius="7" />
-      </filter>
-    </defs>
-  </svg>
-
-  <div id="stageRoot" class="stage-root mode-title stage-1 mask-mode-corner corner-bottom-right">
+  <div id="stageRoot" class="stage-root mode-title stage-1 mask-mode-mosaic corner-bottom-right">
     <!-- 動態頒獎典禮聚光燈 -->
     <div class="spotlight-beam spotlight-left"></div>
     <div class="spotlight-beam spotlight-right"></div>

@@ -159,8 +159,8 @@
       btnRevealAnswer.textContent = state.stage === 4 ? "已公布答案（完整片段放映中）" : "公布答案＋播完整片段";
     }
 
-    let curMask = state.maskMode || "corner";
-    if (!["corner", "mosaic", "combo"].includes(curMask)) curMask = "corner";
+    let curMask = state.maskMode || "mosaic";
+    if (!["corner", "mosaic"].includes(curMask)) curMask = "mosaic";
     document.querySelectorAll(".mask-mode-btn").forEach((b) => {
       const active = b.dataset.mask === curMask;
       b.classList.toggle("btn-gold", active);
@@ -176,6 +176,7 @@
     const activeCorner = state.cornerOverride || q.corner || "bottom-right";
     const btnRandomCorner = document.getElementById("btnRandomCorner");
     if (btnRandomCorner) {
+      btnRandomCorner.style.display = curMask === "corner" ? "inline-flex" : "none";
       btnRandomCorner.textContent = `換一角（目前：${CORNER_NAMES[activeCorner] || "右下角"}）`;
     }
 
