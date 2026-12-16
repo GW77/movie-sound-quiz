@@ -159,14 +159,6 @@
       btnRevealAnswer.textContent = state.stage === 4 ? "已公布答案（完整片段放映中）" : "公布答案＋播完整片段";
     }
 
-    let curMask = state.maskMode || "mosaic";
-    if (!["corner", "mosaic"].includes(curMask)) curMask = "mosaic";
-    document.querySelectorAll(".mask-mode-btn").forEach((b) => {
-      const active = b.dataset.mask === curMask;
-      b.classList.toggle("btn-gold", active);
-      b.classList.toggle("btn-ghost", !active);
-    });
-
     const CORNER_NAMES = {
       "top-left": "左上角",
       "top-right": "右上角",
@@ -176,9 +168,17 @@
     const activeCorner = state.cornerOverride || q.corner || "bottom-right";
     const btnRandomCorner = document.getElementById("btnRandomCorner");
     if (btnRandomCorner) {
-      btnRandomCorner.style.display = curMask === "corner" ? "inline-flex" : "none";
-      btnRandomCorner.textContent = `換一角（目前：${CORNER_NAMES[activeCorner] || "右下角"}）`;
+      btnRandomCorner.textContent = `Stage 2 換一角（目前：${CORNER_NAMES[activeCorner] || "右下角"}）`;
     }
+
+    const blurPct = typeof state.mosaicBlurPercent === "number" ? state.mosaicBlurPercent : 80;
+    const mosaicBlurSlider = document.getElementById("mosaicBlurSlider");
+    const mosaicBlurLabel = document.getElementById("mosaicBlurLabel");
+    if (mosaicBlurSlider && mosaicBlurLabel) {
+      mosaicBlurSlider.value = blurPct;
+      mosaicBlurLabel.textContent = `${blurPct}%`;
+    }
+    btnStage3.textContent = `揭露第三階段（${blurPct}% 馬賽克濾鏡）`;
 
     // 右側主持人專用資訊（絕不同步至觀眾端）
     hostQCode.textContent = `第 ${q.code} 題`;
@@ -230,7 +230,8 @@
     clearAudioError();
     state.questionIndex = clamped;
     state.stage = 1; // 切題自動重置提示階段為 Stage 1（黑幕模式）
-    state.cornerOverride = null; // 回到該題預設隨機角落
+    state.cornerOverride = null;
+    state.mosaicBlurPercent = 80; // 每題第三階段預設固定回到 80% 馬賽克模糊度
     state.started = true;
     await audioEngine.loadQuestion(QUESTIONS[clamped]);
     syncAndRender();
@@ -240,8 +241,18 @@
     disarmAnswer();
     state.started = true;
     state.stage = stageNum;
+
+    // 點擊「揭露第二階段」-> 自動隨機抽一個角落開小窗（縮小 50%）
+    if (stageNum === 2) {
+      const CORNERS = ["top-left", "top-right", "bottom-left", "bottom-right"];
+      state.cornerOverride = CORNERS[Math.floor(Math.random() * CORNERS.length)];
+    }
+    // 點擊「揭露第三階段」-> 自動連動全畫面馬賽克濾鏡（預設模糊程度 80%）
+    if (stageNum === 3 && typeof state.mosaicBlurPercent !== "number") {
+      state.mosaicBlurPercent = 80;
+    }
+
     syncAndRender();
-    // 進入 Stage 2 / 3 / 4 時自動啟動真實電影片段播放，讓觀眾直接看動態影片猜題！
     if (stageNum >= 2 && !audioEngine.isPlaying) {
       await audioEngine.play();
     }
@@ -273,13 +284,6 @@
   btnStage2.addEventListener("click", () => setStage(2));
   btnStage3.addEventListener("click", () => setStage(3));
 
-  document.querySelectorAll(".mask-mode-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.maskMode = btn.dataset.mask || "corner";
-      syncAndRender();
-    });
-  });
-
   const btnRandomCorner = document.getElementById("btnRandomCorner");
   if (btnRandomCorner) {
     btnRandomCorner.addEventListener("click", () => {
@@ -288,6 +292,17 @@
       const cur = state.cornerOverride || q?.corner || "bottom-right";
       const others = CORNERS.filter((c) => c !== cur);
       state.cornerOverride = others[Math.floor(Math.random() * others.length)];
+      syncAndRender();
+    });
+  }
+
+  const mosaicBlurSlider = document.getElementById("mosaicBlurSlider");
+  const mosaicBlurLabel = document.getElementById("mosaicBlurLabel");
+  if (mosaicBlurSlider) {
+    mosaicBlurSlider.addEventListener("input", () => {
+      const pct = Number(mosaicBlurSlider.value) || 80;
+      state.mosaicBlurPercent = pct;
+      if (mosaicBlurLabel) mosaicBlurLabel.textContent = `${pct}%`;
       syncAndRender();
     });
   }

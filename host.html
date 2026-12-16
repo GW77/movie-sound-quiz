@@ -46,15 +46,15 @@
         <div class="stage-stepper">
           <div class="step-box" data-step="1">
             <div class="step-num">STAGE 1</div>
-            <div class="step-label">黑幕聽原片</div>
+            <div class="step-label">純聲音黑幕</div>
           </div>
           <div class="step-box" data-step="2">
             <div class="step-num">STAGE 2</div>
-            <div class="step-label">四角窺視／重馬賽克</div>
+            <div class="step-label">隨機四角小窗</div>
           </div>
           <div class="step-box" data-step="3">
             <div class="step-num">STAGE 3</div>
-            <div class="step-label">周圍大景／輕馬賽克</div>
+            <div class="step-label">80% 馬賽克濾鏡</div>
           </div>
           <div class="step-box" data-step="4">
             <div class="step-num">STAGE 4</div>
@@ -63,18 +63,21 @@
         </div>
 
         <div class="stage-controls-grid">
-          <button id="btnStage2" class="btn">揭露第二階段（四角窺視／重馬賽克）</button>
-          <button id="btnStage3" class="btn">揭露第三階段（周圍大景／輕馬賽克）</button>
+          <button id="btnStage2" class="btn">揭露第二階段（隨機四角小窗）</button>
+          <button id="btnStage3" class="btn">揭露第三階段（80% 馬賽克濾鏡）</button>
           <button id="btnRevealAnswer" class="btn btn-crimson">公布答案＋播完整片段</button>
           <button id="btnHideAnswer" class="btn btn-ghost">隱藏正確答案</button>
         </div>
 
-        <!-- 真實影片遮罩風格即時切換（前置馬賽克毛玻璃濾鏡 vs 四角隨機開窗） -->
-        <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border-subtle);display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;">
-          <span style="color:var(--gold-main);font-weight:700;">二三階段揭露風格：</span>
-          <button type="button" class="btn btn-gold mask-mode-btn" data-mask="mosaic" style="padding:5px 11px;font-size:12px;">前置馬賽克濾鏡（重→輕）</button>
-          <button type="button" class="btn btn-ghost mask-mode-btn" data-mask="corner" style="padding:5px 11px;font-size:12px;">四角開窗 → 周圍大景</button>
-          <button type="button" id="btnRandomCorner" class="btn" style="padding:5px 11px;font-size:12px;margin-left:auto;">隨機換一角</button>
+        <!-- 階段自動連動微調列（Stage 2 自動隨機選角，可再換角；Stage 3 自動套 80% 馬賽克，可即時微調模糊度） -->
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border-subtle);display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:12px;">
+          <span style="color:var(--gold-main);font-weight:700;">自動連動設定：</span>
+          <button type="button" id="btnRandomCorner" class="btn" style="padding:5px 11px;font-size:12px;">Stage 2 換一角</button>
+          <div style="display:flex;align-items:center;gap:8px;margin-left:auto;min-width:240px;">
+            <span style="color:var(--text-muted);">Stage 3 馬賽克模糊度：</span>
+            <input id="mosaicBlurSlider" class="range-slider" type="range" min="20" max="100" step="5" value="80" />
+            <span id="mosaicBlurLabel" class="time-text" style="min-width:36px;">80%</span>
+          </div>
         </div>
 
         <div class="nav-controls-row">
@@ -166,11 +169,11 @@
             <span id="hintAudio"></span>
           </div>
           <div class="hint-row">
-            <strong>第二階段｜四角局部窺視／重度馬賽克</strong>
+            <strong>第二階段｜隨機四角小窗窺視（縮小 50%）</strong>
             <span id="hintScene"></span>
           </div>
           <div class="hint-row">
-            <strong>第三階段｜周圍大景揭露／輕度馬賽克</strong>
+            <strong>第三階段｜全畫面 80% 馬賽克濾鏡</strong>
             <span id="hintChar"></span>
           </div>
         </div>

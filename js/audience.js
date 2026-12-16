@@ -209,14 +209,10 @@
     animFrame = requestAnimationFrame(loopParticles);
   }
 
-  function getStageLabel(stage, maskMode) {
+  function getStageLabel(stage, blurPct) {
     if (stage === 1) return "第一階段｜純聲音黑幕";
-    if (stage === 2) {
-      return maskMode === "mosaic" ? "第二階段｜重度動態馬賽克" : "第二階段｜四角局部動態窺視";
-    }
-    if (stage === 3) {
-      return maskMode === "mosaic" ? "第三階段｜輕度動態馬賽克" : "第三階段｜大範圍動態場景揭露";
-    }
+    if (stage === 2) return "第二階段｜四角隨機小窗窺視";
+    if (stage === 3) return `第三階段｜全畫面馬賽克（模糊 ${blurPct}%）`;
     return "經典揭曉｜完整高清片段";
   }
 
@@ -230,11 +226,15 @@
     const started = Boolean(state.started);
     const ytCfg = (state.ytConfig && state.ytConfig.videoId) ? state.ytConfig : q.youtube;
 
-    let maskMode = state.maskMode || "mosaic";
-    if (!["corner", "mosaic"].includes(maskMode)) maskMode = "mosaic";
-
-    // 四角隨機位置：優先讀主持人即時切換的 cornerOverride，否則讀題目預設隨機角
+    // 四角隨機位置：優先讀主持人觸發 Stage 2 時自動隨機指派的 cornerOverride
     const corner = state.cornerOverride || q.corner || "bottom-right";
+
+    // 第三階段馬賽克模糊程度：預設 80%（對應 24px 模糊 + 26px 立體馬賽克方磚）
+    const blurPct = typeof state.mosaicBlurPercent === "number" ? state.mosaicBlurPercent : 80;
+    const blurPx = Math.max(1, Math.round((blurPct / 100) * 30));
+    const tilePx = Math.max(10, Math.round(10 + (blurPct / 100) * 20));
+    stageRoot.style.setProperty("--mosaic-blur", `${blurPx}px`);
+    stageRoot.style.setProperty("--mosaic-tile", `${tilePx}px`);
 
     stageRoot.classList.toggle("mode-title", !started);
     titleScreen.classList.toggle("hidden", started);
@@ -242,15 +242,12 @@
     stageRoot.classList.remove("stage-1", "stage-2", "stage-3", "stage-4");
     stageRoot.classList.add(`stage-${stage}`);
 
-    stageRoot.classList.remove("mask-mode-corner", "mask-mode-mosaic");
-    stageRoot.classList.add(`mask-mode-${maskMode}`);
-
     stageRoot.classList.remove("corner-top-left", "corner-top-right", "corner-bottom-left", "corner-bottom-right");
     stageRoot.classList.add(`corner-${corner}`);
 
     cornerQnum.textContent = `第 ${q.code} 題`;
     cornerQnum.style.opacity = started ? "1" : "0";
-    stagePill.textContent = getStageLabel(stage, maskMode);
+    stagePill.textContent = getStageLabel(stage, blurPct);
 
     const isPlaying = Boolean(state.audio && state.audio.isPlaying);
     audioRings.classList.toggle("playing", isPlaying);
@@ -342,12 +339,15 @@
         next.started = true;
         await engine.replay();
       } else if (act === "s2") {
+        const CORNERS = ["top-left", "top-right", "bottom-left", "bottom-right"];
         next.started = true;
         next.stage = 2;
+        next.cornerOverride = CORNERS[Math.floor(Math.random() * CORNERS.length)];
         if (!engine.isPlaying) await engine.play();
       } else if (act === "s3") {
         next.started = true;
         next.stage = 3;
+        if (typeof next.mosaicBlurPercent !== "number") next.mosaicBlurPercent = 80;
         if (!engine.isPlaying) await engine.play();
       } else if (act === "s4") {
         next.started = true;
