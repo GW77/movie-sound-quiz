@@ -144,14 +144,15 @@ body.audience-page {
   pointer-events: none;
 }
 
-/* 微幅放大 1.18 倍並配合上下黑邊，100% 裁切掉 YouTube 頂部影片標題與頻道名稱 */
+/* 微幅放大 1.18 倍並配合上下黑邊，100% 裁切掉 YouTube 頂部影片標題與頻道名稱
+   重要：預設嚴禁對 filter 做慢速 transition，避免 Stage 2 -> Stage 3 瞬間從無模糊漸變導致原片閃現爆雷！ */
 .cinema-video-crop {
   position: absolute;
   inset: 0;
   transform: scale(1.18);
   transform-origin: center center;
   pointer-events: none;
-  transition: opacity 0.55s ease, filter 0.7s ease;
+  transition: none;
 }
 
 .cinema-video-crop iframe {
@@ -179,20 +180,21 @@ body.audience-page {
   filter: blur(var(--mosaic-blur, 24px)) contrast(1.08) saturate(1.12);
 }
 
-/* Stage 4：公布答案，100% 無濾鏡高清原片 */
+/* Stage 4：公布答案，僅在揭曉答案時允許從馬賽克平滑退開至高清原片 */
 .stage-root.stage-4 .cinema-video-crop {
   opacity: 1;
   filter: none !important;
+  transition: filter 0.85s ease;
 }
 
-/* ---------- 前置立體毛玻璃馬賽克方磚濾鏡層（僅於 Stage 3 自動開啟！） ---------- */
+/* ---------- 前置立體毛玻璃馬賽克方磚濾鏡層（進入 Stage 3 時 0 秒瞬間鎖定，絕不慢速淡入漏餡！） ---------- */
 .video-mosaic-layer {
   position: absolute;
   inset: 0;
   z-index: 5;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.55s ease;
+  transition: none;
   background-image:
     radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 52%, rgba(0, 0, 0, 0.20) 100%),
     linear-gradient(to right, rgba(255, 255, 255, 0.14) 0px, rgba(255, 255, 255, 0.05) 1.5px, transparent 1.5px, calc(100% - 2px), rgba(0, 0, 0, 0.34) calc(100% - 2px), rgba(0, 0, 0, 0.34) 100%),
@@ -237,7 +239,23 @@ body.audience-page {
   inset: 0;
   z-index: 7;
   pointer-events: none;
-  transition: background 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: none;
+}
+
+/* 防漏餡黑幕保護層：蓋在影片與馬賽克上方（z-index: 9），瞬間變黑時 transition: none，等馬賽克套好後再平滑淡出 */
+.transition-blackout {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  background: #000000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.55s ease;
+}
+
+.transition-blackout.instant-cover {
+  opacity: 1 !important;
+  transition: none !important;
 }
 
 /* Stage 1：100% 全黑幕 */

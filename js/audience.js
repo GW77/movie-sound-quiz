@@ -17,6 +17,7 @@
   const audioRings = document.getElementById("audioRings");
   const answerTitle = document.getElementById("answerTitle");
   const answerMeta = document.getElementById("answerMeta");
+  const transitionBlackout = document.getElementById("transitionBlackout");
   const btnFullscreen = document.getElementById("btnFullscreen");
   const standaloneDock = document.getElementById("standaloneDock");
   const canvas = document.getElementById("goldCanvas");
@@ -31,7 +32,23 @@
   let currentState = bus.loadState();
   let lastQuestionId = null;
   let lastStage = 1;
+  let lastCorner = "";
+  let blackoutTimer = null;
   let localAudio = null;
+
+  /**
+   * 零漏餡黑幕保護：瞬間拉上 100% 純黑幕遮住畫面，等底層 80% 馬賽克／角落遮罩在 GPU 完全渲染就緒後（約 0.85 秒），才平滑淡出黑幕
+   */
+  function triggerSafeCurtain(holdMs = 850) {
+    if (!transitionBlackout) return;
+    clearTimeout(blackoutTimer);
+    transitionBlackout.classList.add("instant-cover");
+    // 強制瀏覽器立刻同步套用純黑遮罩（Reflow），確保同一幀內絕不露出任何未套濾鏡畫面
+    void transitionBlackout.offsetWidth;
+    blackoutTimer = setTimeout(() => {
+      transitionBlackout.classList.remove("instant-cover");
+    }, holdMs);
+  }
 
   let ytPlayer = null;
   let ytReady = false;
@@ -236,6 +253,20 @@
     stageRoot.style.setProperty("--mosaic-blur", `${blurPx}px`);
     stageRoot.style.setProperty("--mosaic-tile", `${tilePx}px`);
 
+    // 關鍵防爆雷保護：凡是切換進入 Stage 3（80% 馬賽克）或 Stage 2（四角小窗／換角），先瞬間全黑遮蔽再延遲顯現！
+    if (started) {
+      if (stage === 3 && lastStage !== 3) {
+        triggerSafeCurtain(850); // 延遲約 0.85 秒待 80% 馬賽克完全套好才浮現畫面
+      } else if (stage === 2 && (lastStage !== 2 || (lastCorner && lastCorner !== corner))) {
+        triggerSafeCurtain(280);
+      } else if (stage === 4 && lastStage === 4) {
+        // 已在 Stage 4 不動
+      } else if (stage === 1) {
+        clearTimeout(blackoutTimer);
+        transitionBlackout?.classList.remove("instant-cover");
+      }
+    }
+
     stageRoot.classList.toggle("mode-title", !started);
     titleScreen.classList.toggle("hidden", started);
 
@@ -244,6 +275,7 @@
 
     stageRoot.classList.remove("corner-top-left", "corner-top-right", "corner-bottom-left", "corner-bottom-right");
     stageRoot.classList.add(`corner-${corner}`);
+    lastCorner = corner;
 
     cornerQnum.textContent = `第 ${q.code} 題`;
     cornerQnum.style.opacity = started ? "1" : "0";
