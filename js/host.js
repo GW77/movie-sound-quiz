@@ -59,6 +59,7 @@
   const miniPreviewIframe = document.getElementById("miniPreviewIframe");
 
   let state = bus.loadState();
+  let revealedIds = new Set(Array.isArray(state.revealedIds) ? state.revealedIds : []);
   let answerArmedTimer = null;
   let answerArmed = false;
   let isSeeking = false;
@@ -106,17 +107,18 @@
     audioErrorAlert.textContent = "";
   }
 
-  // ==================== 左側 15 題清單渲染 ====================
+  // ==================== 左側 30 題清單渲染（支援「✓ 已揭曉」標記避免尾牙重複抽題） ====================
   function renderSidebar() {
     elQuestionList.innerHTML = "";
     QUESTIONS.forEach((q, idx) => {
+      const isDone = revealedIds.has(q.id);
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = `q-item${idx === state.questionIndex ? " active" : ""}`;
+      btn.className = `q-item${idx === state.questionIndex ? " active" : ""}${isDone ? " revealed" : ""}`;
       btn.innerHTML = `
         <div class="q-item-left">
           <span class="q-code">${q.code}</span>
-          <span class="q-title-text">${q.title}</span>
+          <span class="q-title-text">${isDone ? '<span class="q-done-mark">✓</span>' : ""}${q.title}</span>
         </div>
         <span class="badge badge-${q.difficulty}">${q.difficultyLabel}</span>
       `;
@@ -135,9 +137,20 @@
       ? `進行中：第 ${q.code} 題（Stage ${state.stage}）`
       : "待機中：觀眾畫面顯示開場主視覺";
 
-    // 更新左側 active 項目
+    // 更新左側 active 與已揭曉狀態，並自動捲動至可見範圍
     elQuestionList.querySelectorAll(".q-item").forEach((el, idx) => {
-      el.classList.toggle("active", idx === state.questionIndex);
+      const itemQ = QUESTIONS[idx];
+      const isDone = itemQ && revealedIds.has(itemQ.id);
+      const isActive = idx === state.questionIndex;
+      el.classList.toggle("active", isActive);
+      el.classList.toggle("revealed", Boolean(isDone));
+      const titleSpan = el.querySelector(".q-title-text");
+      if (titleSpan && itemQ) {
+        titleSpan.innerHTML = `${isDone ? '<span class="q-done-mark">✓</span>' : ""}${itemQ.title}`;
+      }
+      if (isActive) {
+        el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }
     });
 
     // 更新四階段進度條
@@ -218,7 +231,11 @@
     const q = QUESTIONS[state.questionIndex];
     if (q) {
       state.ytConfig = audioEngine.getYouTubeConfig(q);
+      if (state.stage === 4) {
+        revealedIds.add(q.id);
+      }
     }
+    state.revealedIds = Array.from(revealedIds);
     bus.publish(state);
     renderHostUI();
   }
@@ -272,10 +289,11 @@
   });
 
   btnRestartGame.addEventListener("click", async () => {
-    if (!confirm("確定要重置整場遊戲，回到開場主視覺與第 01 題嗎？")) return;
+    if (!confirm("確定要重置整場遊戲（包含清除已揭曉勾選紀錄），回到開場主視覺與第 01 題嗎？")) return;
     disarmAnswer();
     clearAudioError();
     audioEngine.stop();
+    revealedIds.clear();
     state = structuredClone(window.DEFAULT_GAME_STATE);
     await audioEngine.loadQuestion(QUESTIONS[0]);
     syncAndRender();

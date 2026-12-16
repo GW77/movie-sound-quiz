@@ -144,6 +144,17 @@ body.host-page {
   text-overflow: ellipsis;
 }
 
+.q-item.revealed .q-code {
+  color: #7ee2a8;
+}
+
+.q-done-mark {
+  font-size: 11px;
+  color: #7ee2a8;
+  margin-right: 4px;
+  flex-shrink: 0;
+}
+
 /* ---------- 中央：核心操控區 ---------- */
 .host-center {
   padding: 20px 24px;
