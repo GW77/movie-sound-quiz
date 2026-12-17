@@ -356,12 +356,17 @@
           if (!this.ytReady) {
             await this._ensureYouTubePlayer(ytCfg.videoId, ytCfg.start);
           }
-          const cur = this.ytPlayer.getCurrentTime?.() || 0;
-          if (cur < this.ytClipStart || cur >= this.ytClipEnd - 0.5) {
-            this.ytPlayer.seekTo(this.ytClipStart, true);
+          const actualVid = this.ytPlayer.getVideoData?.()?.video_id || "";
+          if (actualVid && actualVid !== ytCfg.videoId) {
+            this.ytPlayer.loadVideoById({ videoId: ytCfg.videoId, startSeconds: ytCfg.start });
+          } else {
+            const cur = this.ytPlayer.getCurrentTime?.() || 0;
+            if (cur < this.ytClipStart || cur >= this.ytClipEnd - 0.5) {
+              this.ytPlayer.seekTo(this.ytClipStart, true);
+            }
+            this.ytPlayer.playVideo();
           }
           this.ytPlayer.setVolume(Math.round(this.volume * 100));
-          this.ytPlayer.playVideo();
           this.isPlaying = true;
           this._startYtTicker();
           this._emitState();

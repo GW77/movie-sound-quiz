@@ -72,6 +72,11 @@
   const audioEngine = new window.MovieAudioEngine({
     onStateChange: (audioState) => {
       state.audio = audioState;
+      const q = QUESTIONS[state.questionIndex];
+      if (q) {
+        const cfg = audioEngine.getYouTubeConfig(q);
+        state.ytConfig = cfg ? { ...cfg, questionId: q.id } : null;
+      }
       updateAudioUI(audioState);
       bus.publish(state);
     },
@@ -267,7 +272,8 @@
   function syncAndRender() {
     const q = QUESTIONS[state.questionIndex];
     if (q) {
-      state.ytConfig = audioEngine.getYouTubeConfig(q);
+      const cfg = audioEngine.getYouTubeConfig(q);
+      state.ytConfig = cfg ? { ...cfg, questionId: q.id } : null;
       if (state.stage === 4) {
         revealedIds.add(q.id);
       }
@@ -280,6 +286,7 @@
   // ==================== 核心流程動作 ====================
   async function selectQuestion(index) {
     const clamped = Math.max(0, Math.min(QUESTIONS.length - 1, index));
+    const nextQ = QUESTIONS[clamped];
     disarmAnswer();
     clearAudioError();
     state.questionIndex = clamped;
@@ -287,7 +294,10 @@
     state.cornerOverride = null;
     state.mosaicBlurPercent = 80; // 每題第三階段預設固定回到 80% 馬賽克模糊度
     state.started = true;
-    await audioEngine.loadQuestion(QUESTIONS[clamped]);
+    // 關鍵修復：在停止／載入音訊觸發廣播前，先同步更新 ytConfig，徹底杜絕上一題 videoId 殘留！
+    const nextCfg = audioEngine.getYouTubeConfig(nextQ);
+    state.ytConfig = nextCfg ? { ...nextCfg, questionId: nextQ.id } : null;
+    await audioEngine.loadQuestion(nextQ);
     syncAndRender();
   }
 

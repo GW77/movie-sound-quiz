@@ -55,6 +55,14 @@
   let currentVideoId = "";
   let ytApiLoaded = false;
 
+  /** 取得本題正確的 YouTube 設定（嚴格驗證 questionId，絕不誤用上一題殘留的 ytConfig） */
+  function resolveYtConfig(state, q) {
+    if (state && state.ytConfig && state.ytConfig.videoId && state.ytConfig.questionId === q.id) {
+      return state.ytConfig;
+    }
+    return q.youtube;
+  }
+
   function ensureAudienceYt(videoId, startSec) {
     if (!videoId || !navigator.onLine) return;
     if (!ytApiLoaded) {
@@ -71,11 +79,6 @@
         tag.src = "https://www.youtube.com/iframe_api";
         document.head.appendChild(tag);
       }
-      return;
-    }
-    if (ytPlayer && ytReady && currentVideoId !== videoId) {
-      currentVideoId = videoId;
-      ytPlayer.cueVideoById({ videoId, startSeconds: startSec || 0 });
     }
   }
 
@@ -125,15 +128,21 @@
     const q = QUESTIONS[idx];
     if (!q) return;
 
-    const ytCfg = (state.ytConfig && state.ytConfig.videoId) ? state.ytConfig : q.youtube;
+    const ytCfg = resolveYtConfig(state, q);
     if (!ytCfg || !ytCfg.videoId) return;
 
     const shouldPlayVisual = Boolean(
       state.started && (state.stage >= 2 || state.audio?.isPlaying)
     );
 
-    if (currentVideoId !== ytCfg.videoId) {
+    // 關鍵修復：同時比對內部記錄與 YouTube 播放器「實際載入中的 video_id」，若仍停在上一題立刻強制切換！
+    const actualVid = ytPlayer.getVideoData?.()?.video_id || "";
+    const needsSwitch = (currentVideoId !== ytCfg.videoId) || (actualVid && actualVid !== ytCfg.videoId);
+
+    if (needsSwitch) {
       currentVideoId = ytCfg.videoId;
+      try { ytPlayer.stopVideo(); } catch (_) {}
+      ytPlayer.mute();
       if (shouldPlayVisual) {
         ytPlayer.loadVideoById({ videoId: ytCfg.videoId, startSeconds: ytCfg.start || 0 });
       } else {
@@ -241,7 +250,7 @@
 
     const stage = state.stage || 1;
     const started = Boolean(state.started);
-    const ytCfg = (state.ytConfig && state.ytConfig.videoId) ? state.ytConfig : q.youtube;
+    const ytCfg = resolveYtConfig(state, q);
 
     // 四角隨機位置：優先讀主持人觸發 Stage 2 時自動隨機指派的 cornerOverride
     const corner = state.cornerOverride || q.corner || "bottom-right";
