@@ -25,11 +25,22 @@
   </header>
 
   <div class="host-layout">
-    <!-- 左欄：30 題選單 -->
+    <!-- 左欄：100 題選單（含搜尋、快篩與隨機抽未玩過題目） -->
     <aside class="question-sidebar">
       <div class="sidebar-header">
-        <span>題目清單（30 題）</span>
-        <span id="sidebarProgress">01 / 30</span>
+        <span>題目清單（100 題）</span>
+        <span id="sidebarProgress">01 / 100</span>
+      </div>
+      <div class="sidebar-tools">
+        <input id="qSearchInput" class="sidebar-search" type="text" placeholder="搜尋片名 / 動漫 / 國片 / 題號..." />
+        <div class="sidebar-filters">
+          <button type="button" class="filter-pill active" data-filter="all">全部</button>
+          <button type="button" class="filter-pill" data-filter="easy">簡單</button>
+          <button type="button" class="filter-pill" data-filter="medium">中等</button>
+          <button type="button" class="filter-pill" data-filter="hard">進階</button>
+          <button type="button" class="filter-pill" data-filter="unplayed">未玩過</button>
+        </div>
+        <button type="button" id="btnRandomQuestion" class="btn btn-gold" style="width:100%;padding:7px 10px;font-size:12px;">🎲 隨機抽一題未玩過</button>
       </div>
       <div id="questionList" class="question-list"></div>
     </aside>

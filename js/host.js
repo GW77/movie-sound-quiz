@@ -9,6 +9,8 @@
   // DOM 參照
   const elQuestionList = document.getElementById("questionList");
   const elSidebarProgress = document.getElementById("sidebarProgress");
+  const qSearchInput = document.getElementById("qSearchInput");
+  const btnRandomQuestion = document.getElementById("btnRandomQuestion");
   const elCurrentQBadge = document.getElementById("currentQBadge");
   const elStepBoxes = document.querySelectorAll(".step-box");
 
@@ -60,6 +62,8 @@
 
   let state = bus.loadState();
   let revealedIds = new Set(Array.isArray(state.revealedIds) ? state.revealedIds : []);
+  let currentFilter = "all";
+  let currentSearch = "";
   let answerArmedTimer = null;
   let answerArmed = false;
   let isSeeking = false;
@@ -107,13 +111,22 @@
     audioErrorAlert.textContent = "";
   }
 
-  // ==================== 左側 30 題清單渲染（支援「✓ 已揭曉」標記避免尾牙重複抽題） ====================
+  // ==================== 左側 100 題清單渲染（支援搜尋、快篩與「✓ 已揭曉」標記） ====================
   function renderSidebar() {
     elQuestionList.innerHTML = "";
+    const kw = currentSearch.trim().toLowerCase();
     QUESTIONS.forEach((q, idx) => {
       const isDone = revealedIds.has(q.id);
+      if (currentFilter === "unplayed" && isDone) return;
+      if (["easy", "medium", "hard"].includes(currentFilter) && q.difficulty !== currentFilter) return;
+      if (kw) {
+        const hay = `${q.code} ${q.title} ${q.englishTitle} ${q.genre} ${(q.acceptedAnswers || []).join(" ")}`.toLowerCase();
+        if (!hay.includes(kw)) return;
+      }
+
       const btn = document.createElement("button");
       btn.type = "button";
+      btn.dataset.qidx = String(idx);
       btn.className = `q-item${idx === state.questionIndex ? " active" : ""}${isDone ? " revealed" : ""}`;
       btn.innerHTML = `
         <div class="q-item-left">
@@ -132,26 +145,17 @@
     const q = QUESTIONS[state.questionIndex];
     if (!q) return;
 
-    elSidebarProgress.textContent = `${q.code} / ${String(QUESTIONS.length).padStart(2, "0")}`;
+    elSidebarProgress.textContent = `${q.code} / ${QUESTIONS.length} · 已玩 ${revealedIds.size}`;
     elCurrentQBadge.textContent = state.started
       ? `進行中：第 ${q.code} 題（Stage ${state.stage}）`
       : "待機中：觀眾畫面顯示開場主視覺";
 
-    // 更新左側 active 與已揭曉狀態，並自動捲動至可見範圍
-    elQuestionList.querySelectorAll(".q-item").forEach((el, idx) => {
-      const itemQ = QUESTIONS[idx];
-      const isDone = itemQ && revealedIds.has(itemQ.id);
-      const isActive = idx === state.questionIndex;
-      el.classList.toggle("active", isActive);
-      el.classList.toggle("revealed", Boolean(isDone));
-      const titleSpan = el.querySelector(".q-title-text");
-      if (titleSpan && itemQ) {
-        titleSpan.innerHTML = `${isDone ? '<span class="q-done-mark">✓</span>' : ""}${itemQ.title}`;
-      }
-      if (isActive) {
-        el.scrollIntoView({ block: "nearest", behavior: "smooth" });
-      }
-    });
+    // 重新渲染符合篩選的左側清單並捲動目前題目至可見範圍
+    renderSidebar();
+    const activeEl = elQuestionList.querySelector(`.q-item[data-qidx="${state.questionIndex}"]`);
+    if (activeEl) {
+      activeEl.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
 
     // 更新四階段進度條
     elStepBoxes.forEach((box) => {
@@ -179,7 +183,40 @@
       "bottom-right": "右下角"
     };
     const activeCorner = state.cornerOverride || q.corner || "bottom-right";
-    const btnRandomCorner = document.getElementById("btnRandomCorner");
+    if (qSearchInput) {
+    qSearchInput.addEventListener("input", () => {
+      currentSearch = qSearchInput.value || "";
+      renderSidebar();
+    });
+  }
+
+  document.querySelectorAll(".filter-pill").forEach((pill) => {
+    pill.addEventListener("click", () => {
+      currentFilter = pill.dataset.filter || "all";
+      document.querySelectorAll(".filter-pill").forEach((p) => {
+        p.classList.toggle("active", p === pill);
+      });
+      renderSidebar();
+    });
+  });
+
+  if (btnRandomQuestion) {
+    btnRandomQuestion.addEventListener("click", () => {
+      const unplayedIndices = QUESTIONS
+        .map((q, idx) => ({ q, idx }))
+        .filter(({ q }) => !revealedIds.has(q.id))
+        .filter(({ q }) => !["easy", "medium", "hard"].includes(currentFilter) || q.difficulty === currentFilter)
+        .map(({ idx }) => idx);
+
+      const pool = unplayedIndices.length ? unplayedIndices : QUESTIONS.map((_, idx) => idx);
+      const others = pool.filter((idx) => idx !== state.questionIndex);
+      const pickFrom = others.length ? others : pool;
+      const randomIdx = pickFrom[Math.floor(Math.random() * pickFrom.length)];
+      selectQuestion(randomIdx);
+    });
+  }
+
+  const btnRandomCorner = document.getElementById("btnRandomCorner");
     if (btnRandomCorner) {
       btnRandomCorner.textContent = `Stage 2 換一角（目前：${CORNER_NAMES[activeCorner] || "右下角"}）`;
     }
@@ -301,6 +338,39 @@
 
   btnStage2.addEventListener("click", () => setStage(2));
   btnStage3.addEventListener("click", () => setStage(3));
+
+  if (qSearchInput) {
+    qSearchInput.addEventListener("input", () => {
+      currentSearch = qSearchInput.value || "";
+      renderSidebar();
+    });
+  }
+
+  document.querySelectorAll(".filter-pill").forEach((pill) => {
+    pill.addEventListener("click", () => {
+      currentFilter = pill.dataset.filter || "all";
+      document.querySelectorAll(".filter-pill").forEach((p) => {
+        p.classList.toggle("active", p === pill);
+      });
+      renderSidebar();
+    });
+  });
+
+  if (btnRandomQuestion) {
+    btnRandomQuestion.addEventListener("click", () => {
+      const unplayedIndices = QUESTIONS
+        .map((q, idx) => ({ q, idx }))
+        .filter(({ q }) => !revealedIds.has(q.id))
+        .filter(({ q }) => !["easy", "medium", "hard"].includes(currentFilter) || q.difficulty === currentFilter)
+        .map(({ idx }) => idx);
+
+      const pool = unplayedIndices.length ? unplayedIndices : QUESTIONS.map((_, idx) => idx);
+      const others = pool.filter((idx) => idx !== state.questionIndex);
+      const pickFrom = others.length ? others : pool;
+      const randomIdx = pickFrom[Math.floor(Math.random() * pickFrom.length)];
+      selectQuestion(randomIdx);
+    });
+  }
 
   const btnRandomCorner = document.getElementById("btnRandomCorner");
   if (btnRandomCorner) {
