@@ -1827,10 +1827,10 @@ window.MOVIE_QUESTIONS = [
     "genre": "印度爆笑勵志神片",
     "synthProfile": "titanic",
     "youtube": {
-      "videoId": "uz9QHe9bqjE",
-      "start": 45,
-      "end": 100,
-      "title": "三個傻瓜 - Aal Izz Well – 3 Idiots | Aamir Khan, Madhavan, "
+      "videoId": "-MlkASchodc",
+      "start": 20,
+      "end": 78,
+      "title": "三個傻瓜（英文對白）- What is a machine? 課堂爆笑經典片段"
     },
     "corner": "bottom-right",
     "audioHint": "原片經典對白、環境音效或主題配樂（印度爆笑勵志神片）",
