@@ -294,7 +294,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "easy",
     "difficultyLabel": "簡單",
     "title": "霍爾的移動城堡",
-    "englishTitle": 36,
+    "englishTitle": "Howl's Moving Castle",
     "year": 2004,
     "acceptedAnswers": [
       "霍爾的移動城堡",
@@ -322,7 +322,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "easy",
     "difficultyLabel": "簡單",
     "title": "崖上的波妞",
-    "englishTitle": 98,
+    "englishTitle": "Ponyo",
     "year": 2008,
     "acceptedAnswers": [
       "崖上的波妞",
@@ -350,7 +350,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "easy",
     "difficultyLabel": "簡單",
     "title": "航海王劇場版：紅髮歌姬",
-    "englishTitle": 100,
+    "englishTitle": "One Piece Film: Red",
     "year": 2022,
     "acceptedAnswers": [
       "航海王",
@@ -380,7 +380,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "easy",
     "difficultyLabel": "簡單",
     "title": "劇場版 間諜家家酒 CODE: White",
-    "englishTitle": 72,
+    "englishTitle": "SPY x FAMILY CODE: White",
     "year": 2023,
     "acceptedAnswers": [
       "間諜家家酒",
@@ -408,7 +408,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "easy",
     "difficultyLabel": "簡單",
     "title": "名偵探柯南",
-    "englishTitle": 99,
+    "englishTitle": "Detective Conan",
     "year": 2024,
     "acceptedAnswers": [
       "名偵探柯南",
@@ -436,7 +436,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "easy",
     "difficultyLabel": "簡單",
     "title": "腦筋急轉彎",
-    "englishTitle": 127,
+    "englishTitle": "Inside Out",
     "year": 2015,
     "acceptedAnswers": [
       "腦筋急轉彎",
@@ -465,7 +465,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "easy",
     "difficultyLabel": "簡單",
     "title": "可可夜總會",
-    "englishTitle": 100,
+    "englishTitle": "Coco",
     "year": 2017,
     "acceptedAnswers": [
       "可可夜總會",
@@ -493,7 +493,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "easy",
     "difficultyLabel": "簡單",
     "title": "動物方城市",
-    "englishTitle": 100,
+    "englishTitle": "Zootopia",
     "year": 2016,
     "acceptedAnswers": [
       "動物方城市",
@@ -522,7 +522,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "easy",
     "difficultyLabel": "簡單",
     "title": "怪獸電力公司",
-    "englishTitle": 86,
+    "englishTitle": "Monsters, Inc.",
     "year": 2001,
     "acceptedAnswers": [
       "怪獸電力公司",
@@ -551,7 +551,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "easy",
     "difficultyLabel": "簡單",
     "title": "天外奇蹟",
-    "englishTitle": 75,
+    "englishTitle": "Up",
     "year": 2009,
     "acceptedAnswers": [
       "天外奇蹟",
@@ -579,7 +579,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "easy",
     "difficultyLabel": "簡單",
     "title": "海底總動員",
-    "englishTitle": 85,
+    "englishTitle": "Finding Nemo",
     "year": 2003,
     "acceptedAnswers": [
       "海底總動員",
@@ -608,7 +608,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "easy",
     "difficultyLabel": "簡單",
     "title": "史瑞克",
-    "englishTitle": 94,
+    "englishTitle": "Shrek",
     "year": 2001,
     "acceptedAnswers": [
       "史瑞克",
@@ -635,7 +635,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "easy",
     "difficultyLabel": "簡單",
     "title": "功夫熊貓",
-    "englishTitle": 88,
+    "englishTitle": "Kung Fu Panda",
     "year": 2008,
     "acceptedAnswers": [
       "功夫熊貓",
@@ -663,7 +663,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "easy",
     "difficultyLabel": "簡單",
     "title": "神偷奶爸",
-    "englishTitle": 96,
+    "englishTitle": "Despicable Me",
     "year": 2010,
     "acceptedAnswers": [
       "神偷奶爸",
@@ -692,7 +692,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "easy",
     "difficultyLabel": "簡單",
     "title": "阿拉丁",
-    "englishTitle": 30,
+    "englishTitle": "Aladdin",
     "year": 1992,
     "acceptedAnswers": [
       "阿拉丁",
@@ -720,7 +720,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "easy",
     "difficultyLabel": "簡單",
     "title": "海角七號",
-    "englishTitle": 100,
+    "englishTitle": "Cape No. 7",
     "year": 2008,
     "acceptedAnswers": [
       "海角七號",
@@ -747,7 +747,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "easy",
     "difficultyLabel": "簡單",
     "title": "我的少女時代",
-    "englishTitle": 100,
+    "englishTitle": "Our Times",
     "year": 2015,
     "acceptedAnswers": [
       "我的少女時代",
@@ -775,7 +775,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "easy",
     "difficultyLabel": "簡單",
     "title": "葉問",
-    "englishTitle": 100,
+    "englishTitle": "Ip Man",
     "year": 2008,
     "acceptedAnswers": [
       "葉問",
@@ -803,7 +803,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "easy",
     "difficultyLabel": "簡單",
     "title": "食神",
-    "englishTitle": 69,
+    "englishTitle": "The God of Cookery",
     "year": 1996,
     "acceptedAnswers": [
       "食神",
@@ -831,7 +831,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "easy",
     "difficultyLabel": "簡單",
     "title": "唐伯虎點秋香",
-    "englishTitle": 100,
+    "englishTitle": "Flirting Scholar",
     "year": 1993,
     "acceptedAnswers": [
       "唐伯虎點秋香",
@@ -859,7 +859,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "easy",
     "difficultyLabel": "簡單",
     "title": "賭神",
-    "englishTitle": 30,
+    "englishTitle": "God of Gamblers",
     "year": 1989,
     "acceptedAnswers": [
       "賭神",
@@ -887,7 +887,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "easy",
     "difficultyLabel": "簡單",
     "title": "屍速列車",
-    "englishTitle": 80,
+    "englishTitle": "Train to Busan",
     "year": 2016,
     "acceptedAnswers": [
       "屍速列車",
@@ -915,7 +915,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "easy",
     "difficultyLabel": "簡單",
     "title": "鋼鐵人",
-    "englishTitle": 123,
+    "englishTitle": "Iron Man",
     "year": 2008,
     "acceptedAnswers": [
       "鋼鐵人",
@@ -943,7 +943,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "easy",
     "difficultyLabel": "簡單",
     "title": "阿凡達",
-    "englishTitle": 95,
+    "englishTitle": "Avatar",
     "year": 2009,
     "acceptedAnswers": [
       "阿凡達",
@@ -970,7 +970,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "easy",
     "difficultyLabel": "簡單",
     "title": "變形金剛",
-    "englishTitle": 62,
+    "englishTitle": "Transformers",
     "year": 2007,
     "acceptedAnswers": [
       "變形金剛",
@@ -999,7 +999,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "easy",
     "difficultyLabel": "簡單",
     "title": "小鬼當家",
-    "englishTitle": 42,
+    "englishTitle": "Home Alone",
     "year": 1990,
     "acceptedAnswers": [
       "小鬼當家",
@@ -1312,7 +1312,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "medium",
     "difficultyLabel": "中等",
     "title": "魔女宅急便",
-    "englishTitle": 85,
+    "englishTitle": "Kiki's Delivery Service",
     "year": 1989,
     "acceptedAnswers": [
       "魔女宅急便",
@@ -1340,7 +1340,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "medium",
     "difficultyLabel": "中等",
     "title": "天空之城",
-    "englishTitle": 85,
+    "englishTitle": "Castle in the Sky",
     "year": 1986,
     "acceptedAnswers": [
       "天空之城",
@@ -1369,7 +1369,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "medium",
     "difficultyLabel": "中等",
     "title": "鈴芽之旅",
-    "englishTitle": 115,
+    "englishTitle": "Suzume",
     "year": 2022,
     "acceptedAnswers": [
       "鈴芽之旅",
@@ -1397,7 +1397,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "medium",
     "difficultyLabel": "中等",
     "title": "劇場版 咒術迴戰 0",
-    "englishTitle": 108,
+    "englishTitle": "Jujutsu Kaisen 0",
     "year": 2021,
     "acceptedAnswers": [
       "咒術迴戰",
@@ -1426,7 +1426,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "medium",
     "difficultyLabel": "中等",
     "title": "七龍珠超 布羅利",
-    "englishTitle": 100,
+    "englishTitle": "Dragon Ball Super: Broly",
     "year": 2018,
     "acceptedAnswers": [
       "七龍珠",
@@ -1455,7 +1455,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "medium",
     "difficultyLabel": "中等",
     "title": "火影忍者",
-    "englishTitle": 86,
+    "englishTitle": "Naruto",
     "year": 2015,
     "acceptedAnswers": [
       "火影忍者",
@@ -1483,7 +1483,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "medium",
     "difficultyLabel": "中等",
     "title": "劇場版 排球少年!! 垃圾場的決戰",
-    "englishTitle": 82,
+    "englishTitle": "Haikyu!! The Dumpster Battle",
     "year": 2024,
     "acceptedAnswers": [
       "排球少年",
@@ -1512,7 +1512,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "medium",
     "difficultyLabel": "中等",
     "title": "超人特攻隊",
-    "englishTitle": 85,
+    "englishTitle": "The Incredibles",
     "year": 2004,
     "acceptedAnswers": [
       "超人特攻隊",
@@ -1540,7 +1540,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "medium",
     "difficultyLabel": "中等",
     "title": "料理鼠王",
-    "englishTitle": 55,
+    "englishTitle": "Ratatouille",
     "year": 2007,
     "acceptedAnswers": [
       "料理鼠王",
@@ -1568,7 +1568,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "medium",
     "difficultyLabel": "中等",
     "title": "瓦力",
-    "englishTitle": 95,
+    "englishTitle": "WALL-E",
     "year": 2008,
     "acceptedAnswers": [
       "瓦力",
@@ -1596,7 +1596,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "medium",
     "difficultyLabel": "中等",
     "title": "馴龍高手",
-    "englishTitle": 90,
+    "englishTitle": "How to Train Your Dragon",
     "year": 2010,
     "acceptedAnswers": [
       "馴龍高手",
@@ -1624,7 +1624,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "medium",
     "difficultyLabel": "中等",
     "title": "美女與野獸",
-    "englishTitle": 86,
+    "englishTitle": "Beauty and the Beast",
     "year": 1991,
     "acceptedAnswers": [
       "美女與野獸",
@@ -1651,7 +1651,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "medium",
     "difficultyLabel": "中等",
     "title": "不能說的秘密",
-    "englishTitle": 97,
+    "englishTitle": "Secret",
     "year": 2007,
     "acceptedAnswers": [
       "不能說的秘密",
@@ -1678,7 +1678,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "medium",
     "difficultyLabel": "中等",
     "title": "賽德克·巴萊",
-    "englishTitle": 100,
+    "englishTitle": "Seediq Bale",
     "year": 2011,
     "acceptedAnswers": [
       "賽德克巴萊",
@@ -1706,7 +1706,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "medium",
     "difficultyLabel": "中等",
     "title": "當男人戀愛時",
-    "englishTitle": 94,
+    "englishTitle": "Man in Love",
     "year": 2021,
     "acceptedAnswers": [
       "當男人戀愛時",
@@ -1734,7 +1734,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "medium",
     "difficultyLabel": "中等",
     "title": "關於我和鬼變成家人的那件事",
-    "englishTitle": 82,
+    "englishTitle": "Marry My Dead Body",
     "year": 2023,
     "acceptedAnswers": [
       "關於我和鬼變成家人的那件事",
@@ -1762,7 +1762,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "medium",
     "difficultyLabel": "中等",
     "title": "九品芝麻官",
-    "englishTitle": 100,
+    "englishTitle": "Hail the Judge",
     "year": 1994,
     "acceptedAnswers": [
       "九品芝麻官",
@@ -1790,7 +1790,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "medium",
     "difficultyLabel": "中等",
     "title": "臥虎藏龍",
-    "englishTitle": 100,
+    "englishTitle": "Crouching Tiger, Hidden Dragon",
     "year": 2000,
     "acceptedAnswers": [
       "臥虎藏龍",
@@ -1817,7 +1817,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "medium",
     "difficultyLabel": "中等",
     "title": "三個傻瓜",
-    "englishTitle": 100,
+    "englishTitle": "3 Idiots",
     "year": 2009,
     "acceptedAnswers": [
       "三個傻瓜",
@@ -1845,7 +1845,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "medium",
     "difficultyLabel": "中等",
     "title": "黑暗騎士",
-    "englishTitle": 90,
+    "englishTitle": "The Dark Knight",
     "year": 2008,
     "acceptedAnswers": [
       "黑暗騎士",
@@ -1874,7 +1874,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "medium",
     "difficultyLabel": "中等",
     "title": "黑豹",
-    "englishTitle": 100,
+    "englishTitle": "Black Panther",
     "year": 2018,
     "acceptedAnswers": [
       "黑豹",
@@ -1902,7 +1902,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "medium",
     "difficultyLabel": "中等",
     "title": "奇異博士",
-    "englishTitle": 100,
+    "englishTitle": "Doctor Strange",
     "year": 2016,
     "acceptedAnswers": [
       "奇異博士",
@@ -1929,7 +1929,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "medium",
     "difficultyLabel": "中等",
     "title": "星際異攻隊",
-    "englishTitle": 127,
+    "englishTitle": "Guardians of the Galaxy",
     "year": 2014,
     "acceptedAnswers": [
       "星際異攻隊",
@@ -1957,7 +1957,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "medium",
     "difficultyLabel": "中等",
     "title": "全面啟動",
-    "englishTitle": 120,
+    "englishTitle": "Inception",
     "year": 2010,
     "acceptedAnswers": [
       "全面啟動",
@@ -1985,7 +1985,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "medium",
     "difficultyLabel": "中等",
     "title": "魔鬼終結者2",
-    "englishTitle": 100,
+    "englishTitle": "Terminator 2: Judgment Day",
     "year": 1991,
     "acceptedAnswers": [
       "魔鬼終結者",
@@ -2014,7 +2014,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "medium",
     "difficultyLabel": "中等",
     "title": "芭比",
-    "englishTitle": 87,
+    "englishTitle": "Barbie",
     "year": 2023,
     "acceptedAnswers": [
       "芭比",
@@ -2041,7 +2041,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "medium",
     "difficultyLabel": "中等",
     "title": "樂來越愛你",
-    "englishTitle": 100,
+    "englishTitle": "La La Land",
     "year": 2016,
     "acceptedAnswers": [
       "樂來越愛你",
@@ -2069,7 +2069,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "medium",
     "difficultyLabel": "中等",
     "title": "大娛樂家",
-    "englishTitle": 100,
+    "englishTitle": "The Greatest Showman",
     "year": 2017,
     "acceptedAnswers": [
       "大娛樂家",
@@ -2097,7 +2097,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "medium",
     "difficultyLabel": "中等",
     "title": "穿著Prada的惡魔",
-    "englishTitle": 89,
+    "englishTitle": "The Devil Wears Prada",
     "year": 2006,
     "acceptedAnswers": [
       "穿著Prada的惡魔",
@@ -2126,7 +2126,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "medium",
     "difficultyLabel": "中等",
     "title": "大白鯊",
-    "englishTitle": 98,
+    "englishTitle": "Jaws",
     "year": 1975,
     "acceptedAnswers": [
       "大白鯊",
@@ -2153,7 +2153,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "medium",
     "difficultyLabel": "中等",
     "title": "法櫃奇兵",
-    "englishTitle": 87,
+    "englishTitle": "Raiders of the Lost Ark",
     "year": 1981,
     "acceptedAnswers": [
       "法櫃奇兵",
@@ -2471,7 +2471,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "hard",
     "difficultyLabel": "進階",
     "title": "天氣之子",
-    "englishTitle": 100,
+    "englishTitle": "Weathering With You",
     "year": 2019,
     "acceptedAnswers": [
       "天氣之子",
@@ -2498,7 +2498,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "hard",
     "difficultyLabel": "進階",
     "title": "新世紀福音戰士",
-    "englishTitle": 73,
+    "englishTitle": "Neon Genesis Evangelion",
     "year": 2021,
     "acceptedAnswers": [
       "新世紀福音戰士",
@@ -2527,7 +2527,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "hard",
     "difficultyLabel": "進階",
     "title": "寄生上流",
-    "englishTitle": 119,
+    "englishTitle": "Parasite",
     "year": 2019,
     "acceptedAnswers": [
       "寄生上流",
@@ -2554,7 +2554,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "hard",
     "difficultyLabel": "進階",
     "title": "死侍",
-    "englishTitle": 95,
+    "englishTitle": "Deadpool",
     "year": 2016,
     "acceptedAnswers": [
       "死侍",
@@ -2581,7 +2581,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "hard",
     "difficultyLabel": "進階",
     "title": "環太平洋",
-    "englishTitle": 100,
+    "englishTitle": "Pacific Rim",
     "year": 2013,
     "acceptedAnswers": [
       "環太平洋",
@@ -2608,7 +2608,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "hard",
     "difficultyLabel": "進階",
     "title": "捍衛任務",
-    "englishTitle": 96,
+    "englishTitle": "John Wick",
     "year": 2014,
     "acceptedAnswers": [
       "捍衛任務",
@@ -2636,7 +2636,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "hard",
     "difficultyLabel": "進階",
     "title": "金牌特務",
-    "englishTitle": 100,
+    "englishTitle": "Kingsman: The Secret Service",
     "year": 2014,
     "acceptedAnswers": [
       "金牌特務",
@@ -2664,7 +2664,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "hard",
     "difficultyLabel": "進階",
     "title": "沙丘",
-    "englishTitle": 100,
+    "englishTitle": "Dune",
     "year": 2021,
     "acceptedAnswers": [
       "沙丘",
@@ -2692,7 +2692,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "hard",
     "difficultyLabel": "進階",
     "title": "奧本海默",
-    "englishTitle": 86,
+    "englishTitle": "Oppenheimer",
     "year": 2023,
     "acceptedAnswers": [
       "奧本海默",
@@ -2719,7 +2719,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "hard",
     "difficultyLabel": "進階",
     "title": "楚門的世界",
-    "englishTitle": 100,
+    "englishTitle": "The Truman Show",
     "year": 1998,
     "acceptedAnswers": [
       "楚門的世界",
@@ -2746,7 +2746,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "hard",
     "difficultyLabel": "進階",
     "title": "刺激1995",
-    "englishTitle": 100,
+    "englishTitle": "The Shawshank Redemption",
     "year": 1994,
     "acceptedAnswers": [
       "刺激1995",
@@ -2774,7 +2774,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "hard",
     "difficultyLabel": "進階",
     "title": "教父",
-    "englishTitle": 100,
+    "englishTitle": "The Godfather",
     "year": 1972,
     "acceptedAnswers": [
       "教父",
@@ -2801,7 +2801,7 @@ window.MOVIE_QUESTIONS = [
     "difficulty": "hard",
     "difficultyLabel": "進階",
     "title": "神鬼傳奇",
-    "englishTitle": 94,
+    "englishTitle": "The Mummy",
     "year": 1999,
     "acceptedAnswers": [
       "神鬼傳奇",

@@ -150,7 +150,7 @@
     const q = QUESTIONS[state.questionIndex];
     if (!q) return;
 
-    elSidebarProgress.textContent = `${q.code} / ${QUESTIONS.length} · 已玩 ${revealedIds.size}`;
+    elSidebarProgress.textContent = `${q.code}/${QUESTIONS.length} · 已玩 ${revealedIds.size}`;
     elCurrentQBadge.textContent = state.started
       ? `進行中：第 ${q.code} 題（Stage ${state.stage}）`
       : "待機中：觀眾畫面顯示開場主視覺";
