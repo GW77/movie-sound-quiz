@@ -1,6 +1,6 @@
 /**
  * 《經典電影：聽聲辨影》100 道跨世代（老中少通殺＋日本動漫＋迪士尼皮克斯＋港台經典＋好萊塢大片）大題庫
- * 全部 100 支 16:9 YouTube 片段均通過真實 Chrome YT.Player 自動播放實測（PLAYING_OK）。
+ * 全部 100 支 16:9 YouTube 片段均通過真實 Chrome YT.Player 自動播放實測（PLAYING_OK）且音源語言與原片一致。
  */
 window.MOVIE_QUESTIONS = [
   {
@@ -80,10 +80,10 @@ window.MOVIE_QUESTIONS = [
     "audioFile": "assets/audio/question-03.mp3",
     "synthProfile": "kungfu",
     "youtube": {
-      "videoId": "OBA4av90SUw",
-      "start": 30,
-      "end": 85,
-      "title": "鬼滅之刃 無限列車篇 - 炎柱 vs 猗窩座熱血對決"
+      "videoId": "HSoJZnzLXHk",
+      "start": 9,
+      "end": 77,
+      "title": "鬼滅之刃 劇場版 無限列車篇（原音）- 【官方最新預告】炎柱vs.上弦之參《鬼滅之刃劇場版無限列車篇》｜2020票房冠軍｜Mus"
     },
     "corner": "top-right",
     "audioHint": "熱血日語招式吶喊「炎之呼吸」、刀劍高速交鋒與震撼和風管弦配樂",
@@ -224,10 +224,10 @@ window.MOVIE_QUESTIONS = [
     "audioFile": "assets/audio/question-08.mp3",
     "synthProfile": "forrest",
     "youtube": {
-      "videoId": "nqAxRJhUT3k",
-      "start": 15,
-      "end": 70,
-      "title": "龍貓 My Neighbor Totoro - 雨夜公車站與貓巴士官方片段"
+      "videoId": "H3BRBdwaIKY",
+      "start": 9,
+      "end": 79,
+      "title": "龍貓（原音）- 【龍貓】中文版預告來囉！1.29 戲院見～"
     },
     "corner": "top-left",
     "audioHint": "清脆雨滴打在雨傘上的聲音、森林蛙鳴與呆萌低沉吼叫聲、貓巴士奔馳風聲",
@@ -251,10 +251,10 @@ window.MOVIE_QUESTIONS = [
     "audioFile": "assets/audio/question-09.mp3",
     "synthProfile": "kungfu",
     "youtube": {
-      "videoId": "SfaY0KH76nU",
-      "start": 25,
-      "end": 80,
-      "title": "少林足球 Shaolin Soccer - 決賽火焰射門獲勝經典片段"
+      "videoId": "ANkpC7gQocc",
+      "start": 40,
+      "end": 95,
+      "title": "少林足球（原音）- 【高清修復】 | 汽車維修員 | 士巴拿 | 非常合理 | 少林足球粵語 | 經典片段 "
     },
     "corner": "bottom-right",
     "audioHint": "熱血澎湃功夫配樂、猛虎咆哮音效與足球化作烈焰狂風破網巨響",
@@ -304,10 +304,10 @@ window.MOVIE_QUESTIONS = [
     "genre": "宮崎駿吉卜力奇幻動畫",
     "synthProfile": "forrest",
     "youtube": {
-      "videoId": "DJeUGpcle8s",
-      "start": 6,
-      "end": 36,
-      "title": "霍爾的移動城堡 - HOWL'S MOVING CASTLE | Official English Trailer"
+      "videoId": "CnBDgYIdTfU",
+      "start": 10,
+      "end": 101,
+      "title": "霍爾的移動城堡（原音）- 【霍爾的移動城堡】8.22磅礡鉅獻"
     },
     "corner": "top-right",
     "audioHint": "原片經典對白、環境音效或主題配樂（宮崎駿吉卜力奇幻動畫）",
@@ -332,10 +332,10 @@ window.MOVIE_QUESTIONS = [
     "genre": "宮崎駿吉卜力親子動畫",
     "synthProfile": "forrest",
     "youtube": {
-      "videoId": "h6XP82TyFWw",
-      "start": 12,
-      "end": 98,
-      "title": "崖上的波妞 - PONYO | Official English Trailer"
+      "videoId": "yoY5vzTEoaA",
+      "start": 32,
+      "end": 87,
+      "title": "崖上的波妞（原音）- Ponyo 崖の上のポニョ予告"
     },
     "corner": "top-left",
     "audioHint": "原片經典對白、環境音效或主題配樂（宮崎駿吉卜力親子動畫）",
@@ -390,10 +390,10 @@ window.MOVIE_QUESTIONS = [
     "genre": "日本爆笑溫馨動漫",
     "synthProfile": "kungfu",
     "youtube": {
-      "videoId": "m5TxWbtQ7qU",
-      "start": 11,
-      "end": 72,
-      "title": "劇場版 間諜家家酒 CODE: White - SPY x FAMILY CODE: WHITE - Official Trailer (HD)"
+      "videoId": "O5QmX_1XzTA",
+      "start": 10,
+      "end": 91,
+      "title": "劇場版 間諜家家酒 CODE: White（原音）- 《SPY×FAMILY CODE: White》| 正式預告 | Netflix"
     },
     "corner": "bottom-left",
     "audioHint": "原片經典對白、環境音效或主題配樂（日本爆笑溫馨動漫）",
@@ -1039,10 +1039,10 @@ window.MOVIE_QUESTIONS = [
     "audioFile": "assets/audio/question-37.mp3",
     "synthProfile": "forrest",
     "youtube": {
-      "videoId": "fDUFP7EeXLE",
-      "start": 6,
-      "end": 44,
-      "title": "神隱少女 Spirited Away - 油屋與奇幻神明世界片段"
+      "videoId": "CGbHZt5smxo",
+      "start": 10,
+      "end": 99,
+      "title": "神隱少女（原音）- 【神隱少女】數位紀念版｜9.8 找回最初的感動"
     },
     "corner": "bottom-right",
     "audioHint": "久石讓溫暖又神秘的鋼琴管弦配樂與奇幻神明世界環境音",
@@ -1322,10 +1322,10 @@ window.MOVIE_QUESTIONS = [
     "genre": "宮崎駿吉卜力溫馨動畫",
     "synthProfile": "forrest",
     "youtube": {
-      "videoId": "nu4OX6RKeLY",
-      "start": 12,
-      "end": 85,
-      "title": "魔女宅急便 - KIKI'S DELIVERY SERVICE 4K Remaster | Official T"
+      "videoId": "SITqvjo1Z2A",
+      "start": 10,
+      "end": 99,
+      "title": "魔女宅急便（原音）- 《魔女宅急便》最新中文電影正式預告 HD"
     },
     "corner": "top-right",
     "audioHint": "原片經典對白、環境音效或主題配樂（宮崎駿吉卜力溫馨動畫）",
@@ -1351,10 +1351,10 @@ window.MOVIE_QUESTIONS = [
     "genre": "宮崎駿吉卜力冒險動畫",
     "synthProfile": "forrest",
     "youtube": {
-      "videoId": "5lMRfLJGXSM",
-      "start": 12,
-      "end": 85,
-      "title": "天空之城 - CASTLE IN THE SKY | Official English Trailer"
+      "videoId": "5LvSAK_LLcM",
+      "start": 10,
+      "end": 126,
+      "title": "天空之城（原音）- 首度在台登上大銀幕【天空之城】數位紀念版｜11.25重返拉普達"
     },
     "corner": "top-left",
     "audioHint": "原片經典對白、環境音效或主題配樂（宮崎駿吉卜力冒險動畫）",
@@ -1379,10 +1379,10 @@ window.MOVIE_QUESTIONS = [
     "genre": "新海誠奇幻動漫",
     "synthProfile": "kungfu",
     "youtube": {
-      "videoId": "5pTcio2hTSw",
-      "start": 12,
-      "end": 115,
-      "title": "鈴芽之旅 - Suzume Trailer #1 (2023)"
+      "videoId": "F7nQ0VUAOXg",
+      "start": 10,
+      "end": 83,
+      "title": "鈴芽之旅（原音）- 『すずめの戸締まり』予告"
     },
     "corner": "bottom-right",
     "audioHint": "原片經典對白、環境音效或主題配樂（新海誠奇幻動漫）",
@@ -1408,10 +1408,10 @@ window.MOVIE_QUESTIONS = [
     "genre": "日本現象級奇幻動漫",
     "synthProfile": "kungfu",
     "youtube": {
-      "videoId": "uzZmayMHe-U",
-      "start": 12,
-      "end": 108,
-      "title": "劇場版 咒術迴戰 0 - Yuta vs Geto [4K 60FPS] | JUJUTSU KAISEN 0"
+      "videoId": "h3YKB_XWcb4",
+      "start": 9,
+      "end": 77,
+      "title": "劇場版 咒術迴戰 0（原音）- 『劇場版 呪術廻戦 0』予告｜12月24日（金）公開／主題歌：King Gnu 「一途」"
     },
     "corner": "bottom-left",
     "audioHint": "原片經典對白、環境音效或主題配樂（日本現象級奇幻動漫）",
@@ -1437,10 +1437,10 @@ window.MOVIE_QUESTIONS = [
     "genre": "日本熱血格鬥動漫",
     "synthProfile": "kungfu",
     "youtube": {
-      "videoId": "i9A49y31XNA",
-      "start": 45,
-      "end": 100,
-      "title": "七龍珠超 布羅利 - Gogeta Vs Broly | Full Fight 1080p | DBS : Broly"
+      "videoId": "qVn8E0AXDsY",
+      "start": 9,
+      "end": 75,
+      "title": "七龍珠超 布羅利（原音）- 映画「ドラゴンボール超 ブロリー」FINAL予告"
     },
     "corner": "top-right",
     "audioHint": "原片經典對白、環境音效或主題配樂（日本熱血格鬥動漫）",
@@ -1465,10 +1465,10 @@ window.MOVIE_QUESTIONS = [
     "genre": "日本熱血忍者動漫",
     "synthProfile": "kungfu",
     "youtube": {
-      "videoId": "qi2rByJed-E",
-      "start": 31,
-      "end": 86,
-      "title": "火影忍者 - Naruto vs Sasuke The Final Battle | Naruto Shipp"
+      "videoId": "faz9v2O-zGA",
+      "start": 10,
+      "end": 84,
+      "title": "火影忍者（原音）- 「THE LAST -NARUTO THE MOVIE-」予告"
     },
     "corner": "top-left",
     "audioHint": "原片經典對白、環境音效或主題配樂（日本熱血忍者動漫）",
@@ -1494,10 +1494,10 @@ window.MOVIE_QUESTIONS = [
     "genre": "日本熱血運動動漫",
     "synthProfile": "kungfu",
     "youtube": {
-      "videoId": "R9eG8sJvaf8",
-      "start": 12,
-      "end": 82,
-      "title": "劇場版 排球少年!! 垃圾場的決戰 - Haikyu!!: The Dumpster Battle | Official Trailer"
+      "videoId": "MqVA0dl36bc",
+      "start": 8,
+      "end": 69,
+      "title": "劇場版 排球少年!! 垃圾場的決戰（原音）- 『劇場版ハイキュー!! ゴミ捨て場の決戦』【公開直前PV】｜2月16日(金)試合開始！"
     },
     "corner": "bottom-right",
     "audioHint": "原片經典對白、環境音效或主題配樂（日本熱血運動動漫）",
@@ -2254,10 +2254,10 @@ window.MOVIE_QUESTIONS = [
     "audioFile": "assets/audio/question-80.mp3",
     "synthProfile": "pirates",
     "youtube": {
-      "videoId": "BDzzOX1NExM",
-      "start": 45,
-      "end": 100,
-      "title": "進擊的巨人 Attack on Titan - 兵長里維決戰獸之巨人神級作畫"
+      "videoId": "_WwIAUXZa7k",
+      "start": 10,
+      "end": 122,
+      "title": "進擊的巨人（原音）- 【進擊的巨人 The Final Season】PV1 (2020 十二月新番)｜Mus"
     },
     "corner": "top-left",
     "audioHint": "立體機動裝置高壓瓦斯噴射聲、鋼索鉤鎖破空聲與澤野弘之史詩配樂",
@@ -2480,10 +2480,10 @@ window.MOVIE_QUESTIONS = [
     "genre": "新海誠奇幻愛情動漫",
     "synthProfile": "kungfu",
     "youtube": {
-      "videoId": "YAXTn0E-Zgo",
-      "start": 45,
-      "end": 100,
-      "title": "天氣之子 - Grand Escape | A Weathering With You AMV"
+      "videoId": "59iD8WKyHyA",
+      "start": 10,
+      "end": 105,
+      "title": "天氣之子（原音）- 《你的名字》新海誠導演最新作！【天氣之子】Weathering with You 正式預"
     },
     "corner": "top-left",
     "audioHint": "原片經典對白、環境音效或主題配樂（新海誠奇幻愛情動漫）",
@@ -2509,10 +2509,10 @@ window.MOVIE_QUESTIONS = [
     "genre": "日本經典機甲科幻動漫",
     "synthProfile": "kungfu",
     "youtube": {
-      "videoId": "GZfuWMDEJpw",
-      "start": 11,
-      "end": 73,
-      "title": "新世紀福音戰士 - EVANGELION: 3.0+1.01 THRICE UPON A TIME - Offici"
+      "videoId": "10ict3GCxGY",
+      "start": 8,
+      "end": 71,
+      "title": "新世紀福音戰士（原音）- 『シン・エヴァンゲリオン劇場版』本予告【公式】"
     },
     "corner": "bottom-right",
     "audioHint": "原片經典對白、環境音效或主題配樂（日本經典機甲科幻動漫）",
